@@ -34,6 +34,26 @@ def test_unseen_categories_and_sellers_do_not_break_prediction():
     assert (Z[:, names.index("seller_order_count")] == Z[0, names.index("seller_order_count")]).all()
 
 
+def test_missing_seller_is_scored_like_an_unseen_seller():
+    X, y = fake_orders()
+    pre = build_preprocessor().fit(X, y)
+    missing, unseen = X.head(3).copy(), X.head(3).copy()
+    missing[SELLER_FEATURE] = np.nan
+    unseen[SELLER_FEATURE] = "never_seen_seller"
+    np.testing.assert_allclose(pre.transform(missing), pre.transform(unseen))
+
+
+def test_negative_amounts_are_treated_as_zero():
+    X, y = fake_orders()
+    pre = build_preprocessor().fit(X, y)
+    negative, zero = X.head(3).copy(), X.head(3).copy()
+    negative[SKEWED_FEATURES] = -5.0
+    zero[SKEWED_FEATURES] = 0.0
+    Z = pre.transform(negative)
+    assert np.isfinite(Z).all()
+    np.testing.assert_allclose(Z, pre.transform(zero))
+
+
 def test_rare_categories_are_grouped():
     X, y = fake_orders()
     names = build_preprocessor(min_category_share=0.01).fit(X, y).get_feature_names_out()

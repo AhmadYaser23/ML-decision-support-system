@@ -9,6 +9,7 @@ src/features.py instead.
     categories ─────────► impute ──► one-hot (rare→infrequent) ──┤──► model
     seller_id ──────────► late rate (target encoding) ─────────────┤
               └─────────► order count ──► (log) ──► (scale) ───────┘
+    (a missing seller id is scored like an unseen seller)
 """
 import numpy as np
 import pandas as pd
@@ -67,10 +68,26 @@ def _seller_late_rate_name(transformer, input_features):
     return np.array(["seller_late_rate"])
 
 
+def log1p_nonnegative(X):
+    """log(1 + x) with negative values treated as 0.
+
+    The amounts it is used on are never negative in the data, so this changes
+    nothing there; an invalid negative input no longer turns into NaN or -inf
+    and crashes the model (found in Step 11, experiment log E52).
+    """
+    return np.log1p(np.clip(X, 0, None))
+
+
+# A missing seller id is scored like a seller never seen in training: overall
+# late rate, order count 0. Without this the target encoder crashes on a mix
+# of text and NaN (Step 11, experiment log E52).
+MISSING_SELLER = "unknown seller"
+
+
 def _numeric_steps(log_transform: bool, scale: bool) -> list:
     steps = [("impute", SimpleImputer(strategy="median"))]
     if log_transform:
-        steps.append(("log", FunctionTransformer(np.log1p, feature_names_out="one-to-one")))
+        steps.append(("log", FunctionTransformer(log1p_nonnegative, feature_names_out="one-to-one")))
     if scale:
         steps.append(("scale", StandardScaler()))
     return steps
@@ -121,6 +138,7 @@ def build_preprocessor(
             # fit it is cross-fitted (5 internal folds), so an order's own label
             # never enters its own value. Unseen sellers get the overall rate.
             ("seller_late_rate", Pipeline([
+                ("impute", SimpleImputer(strategy="constant", fill_value=MISSING_SELLER)),
                 ("encode", TargetEncoder(
                     target_type="binary",
                     cv=StratifiedKFold(5, shuffle=True, random_state=RANDOM_STATE),
@@ -132,6 +150,7 @@ def build_preprocessor(
                 *([("scale", StandardScaler())] if scale else []),
             ]), [SELLER_FEATURE]),
             ("seller_order_count", Pipeline([
+                ("impute", SimpleImputer(strategy="constant", fill_value=MISSING_SELLER)),
                 ("count", FrequencyEncoder("seller_order_count")),
                 *_numeric_steps(log_transform, scale)[1:],  # counts are never missing
             ]), [SELLER_FEATURE]),

@@ -1,0 +1,20 @@
+case,score,change,outcome
+the order as it is,0.020112385922371766,0.0,scored
+seller never seen in training,0.020715703630499353,0.0006033177081275869,scored
+seller missing,0.020715703630499353,0.0006033177081275869,scored
+category never seen,0.016108604529643612,-0.0040037813927281535,scored
+category missing,0.016108604529643612,-0.0040037813927281535,scored
+customer state not in the data (XX),0.06559676737130615,0.04548438144893439,scored
+customer state missing,0.06559676737130615,0.04548438144893439,scored
+payment type never seen,0.032124584260427504,0.012012198338055738,scored
+distance missing,0.017589496887636297,-0.0025228890347354684,scored
+promised days missing,0.024395745752088974,0.004283359829717209,scored
+every input missing,0.17311302786739788,0.1530006419450261,scored
+distance negative (−5 km),0.005111532187630335,-0.01500085373474143,scored
+price negative (−1),0.013041990388481164,-0.007070395533890602,scored
+promised days 0 (training: 3 to 156),0.21095094188591398,0.1908385559635422,scored
+promised days 400,1.8899919918068764e-18,-0.020112385922371762,scored
+"distance 20,000 km (training: up to 3,399)",0.037821255534954176,0.01770886961258241,scored
+"price 10 million (training: up to 13,440)",0.058312723705686215,0.03820033778331445,scored
+text in a number field (distance = 'far'),,,error: ValueError: Cannot use median strategy with non-numeric data:
+an input column absent,,,error: ValueError: columns are missing: {'distance_km'}
