@@ -19,7 +19,8 @@ ml-decision-support-system/
 │   ├── 03_feature_selection.ipynb   feature groups, the month check, selection methods (experiment 2)
 │   ├── 04_scratch_decision_tree.ipynb   the from-scratch tree: worked example, verification, tracing
 │   ├── 05_model_comparison.ipynb   baseline and six classifiers, random vs time-ordered CV, raw vs scaled (experiment 1)
-│   └── 06_fit_curves.ipynb         under- and overfitting: training vs validation, validation and learning curves
+│   ├── 06_fit_curves.ipynb         under- and overfitting: training vs validation, validation and learning curves
+│   └── 07_tuning.ipynb             hyperparameter search (experiment 3) and the choice of the final model
 ├── src/
 │   ├── config.py        paths, random seed, split sizes (shared everywhere)
 │   ├── data.py          loads the raw tables, defines the target, makes the train/test split
@@ -28,7 +29,8 @@ ml-decision-support-system/
 │   ├── preprocessing.py leakage-safe preprocessing pipeline
 │   ├── selection.py     feature selection methods and feature groups
 │   ├── pipeline.py      full pipeline: preprocessor → selector → model
-│   ├── models.py        the baseline and classifiers compared, each in its full pipeline
+│   ├── models.py        the baseline and classifiers compared, each in its full pipeline, with the tuned settings
+│   ├── tuning.py        search spaces and the grid search helper
 │   ├── evaluation.py    shared cross-validation folds (random and time-ordered), metrics, validation and learning curves
 │   ├── plotting.py      shared chart style for all figures
 │   └── scratch/         Gini decision tree written with NumPy, and its check against scikit-learn
@@ -43,7 +45,7 @@ ml-decision-support-system/
 ├── docs/
 │   ├── project_brief.pdf      the course project brief
 │   └── requirements_checklist.md   each brief requirement and where it is met
-├── tests/               tests for the data, features, pipeline, selection, evaluation, models and from-scratch tree
+├── tests/               tests for the data, features, pipeline, selection, evaluation, models, tuning and from-scratch tree
 ├── check_env.py         checks the environment is set up correctly
 ├── check_data.py        checks the dataset is in place and shows the late rate
 └── requirements.txt     pinned library versions
