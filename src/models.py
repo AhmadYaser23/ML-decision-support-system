@@ -14,6 +14,8 @@ Settings come from earlier steps and are not tuned yet (tuning is Step 9):
     Random Forest         unscaled, 200 trees, >= 20 orders per leaf
     SVM (RBF kernel)      log + scaled, class weights balanced,        a kernel SVM trains in time
                           trained on 20,000 orders per fold            roughly quadratic in rows
+    SVM (linear)          log + scaled, class weights balanced,        as good as the RBF kernel and
+                          C = 0.1, all training orders                 much faster (Step 7, E32)
 
 The SVM keeps the full preprocessing of each training fold; only the SVM
 step itself learns from a stratified sample of 20,000 of its orders (see
@@ -26,7 +28,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import GaussianNB
 from sklearn.neighbors import KNeighborsClassifier
-from sklearn.svm import SVC
+from sklearn.svm import SVC, LinearSVC
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.utils.metaestimators import available_if
 
@@ -79,7 +81,7 @@ class Subsampled(ClassifierMixin, BaseEstimator):
 
 
 def build_models(*, memory=None) -> dict:
-    """Every Step 7 model as an unfitted pipeline, keyed by display name."""
+    """Every compared model as an unfitted pipeline, keyed by display name (linear SVM added in Step 8)."""
     tree = dict(max_depth=8, min_samples_leaf=20)
     return {
         "Baseline (late rate)": DummyClassifier(strategy="prior"),
@@ -95,4 +97,5 @@ def build_models(*, memory=None) -> dict:
             RandomForestClassifier(n_estimators=200, min_samples_leaf=20, random_state=RANDOM_STATE),
             memory=memory, **TREE_PREPROCESSING),
         "SVM (RBF kernel)": build_pipeline(Subsampled(SVC(class_weight="balanced")), memory=memory),
+        "SVM (linear)": build_pipeline(LinearSVC(class_weight="balanced", C=0.1), memory=memory),
     }
