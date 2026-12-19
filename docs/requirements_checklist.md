@@ -30,9 +30,9 @@ Status: **Done**, **Step N** (planned), or **Partly** (started, finished in a la
 | Compare against a simple baseline | Dummy classifier that always predicts the training late rate (PR-AUC 0.068), `notebooks/05_model_comparison.ipynb` | Done |
 | KNN or Gini decision tree from scratch (NumPy) | `GiniDecisionTree` in `src/scratch/decision_tree.py` | Done |
 | Verify it against a library implementation on the same inputs | vs `sklearn.tree.DecisionTreeClassifier(criterion="gini")`: `src/scratch/verify.py`, `tests/test_decision_tree.py`, `notebooks/04_scratch_decision_tree.ipynb` (no mismatches; differences only at exact ties) | Done |
-| Streamlit or Flask interface for unseen inputs | Streamlit app, `app/` | Step 12 |
-| Show predictions and confidence scores | App | Step 12 |
-| Explain limitations; don't present uncalibrated scores as probabilities | Calibration checked on out-of-fold and test predictions (`notebooks/08_final_evaluation.ipynb` §1.3, §2.1: calibrated for the training period, not for later months); limits in notebook 08 §3 and `notebooks/09_robustness.ipynb` (missing inputs, later orders, unseen regions, out-of-range values); app wording in Step 12 | Partly (Step 12: app) |
+| Streamlit or Flask interface for unseen inputs | Streamlit app, `app/app.py`: one order through a form, or many through a CSV upload; inputs checked by `src/order_inputs.py` (required values, numbers, state codes, training ranges) | Done |
+| Show predictions and confidence scores | App: chance of late delivery (calibrated probability) against the average order and the threshold, the decision at the chosen cost ratio, and the inputs that drive the estimate (`src/explain.py`) | Done |
+| Explain limitations; don't present uncalibrated scores as probabilities | Calibration checked on out-of-fold and test predictions (`notebooks/08_final_evaluation.ipynb` §1.3, §2.1: calibrated for the training period, not for later months); limits in notebook 08 §3 and `notebooks/09_robustness.ipynb` (missing inputs, later orders, unseen regions, out-of-range values); the app shows the training period, notes new sellers, rare states and values outside the training range, and lists the limits in its *About the model* tab. Only the final model's calibrated scores are shown as chances; the forest's scores are not probabilities and are not shown | Done |
 
 ## 3. Controlled experiments
 
@@ -53,7 +53,7 @@ Status: **Done**, **Step N** (planned), or **Partly** (started, finished in a la
 | Preprocessing pipeline | `src/preprocessing.py` | Done |
 | Reproducible code, dependencies, fixed seeds | `requirements.txt`, `src/config.py` | Done |
 | Technical report (6–10 pages) | `reports/` | Step 13 |
-| Working application | `app/` | Step 12 |
+| Working application | `app/app.py` (`streamlit run app/app.py`), tested in `tests/test_app.py` | Done |
 | Experiment log, including unsuccessful trials | `reports/experiment_log.md` | Ongoing |
 | Git history | This repository (feature branches, merge commits) | Ongoing |
 | Individual contribution statement | `reports/contribution_statement.md` | Step 13 |
@@ -79,5 +79,5 @@ Status: **Done**, **Step N** (planned), or **Partly** (started, finished in a la
 | 9 | Hyperparameter tuning (experiment 3) (done) |
 | 10 | Final evaluation: metrics, confusion matrices, cost-based threshold, calibration, error analysis (experiment 4) (done) |
 | 11 | Robustness: missing values, noise, distribution change, time-based split (experiment 5) (done) |
-| 12 | Streamlit app |
+| 12 | Streamlit app (done) |
 | 13 | Report, contribution statement, defense preparation |

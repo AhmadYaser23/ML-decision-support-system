@@ -37,10 +37,15 @@ ml-decision-support-system/
 │   ├── decision.py      cost of errors, cost-based threshold, out-of-fold scores, bootstrap intervals
 │   ├── model_io.py      saves and loads the final pipeline with its model card
 │   ├── robustness.py    perturbed copies (missing values, noise, swapped categories) and time-based splits
+│   ├── order_inputs.py  the app's input checks: one order from what a user enters, problems, range warnings, plain-language wording
+│   ├── explain.py       splits the final model's score into one contribution per input
 │   ├── plotting.py      shared chart style for all figures
 │   └── scratch/         Gini decision tree written with NumPy, and its check against scikit-learn
-├── models/              final pipeline used by the app (late_delivery_model.joblib) and its model card
-├── app/                 Streamlit decision support app
+├── models/              final pipeline used by the app (late_delivery_model.joblib), its model card, and the app's reference data (app_reference.json)
+├── app/
+│   ├── app.py           Streamlit decision support app
+│   └── sample_orders.csv   300 unseen test orders (inputs only) to try the app with
+├── .streamlit/config.toml   app settings and its light and dark themes
 ├── reports/
 │   ├── problem_statement.md   decision, user, target, error costs, metrics, leakage rules
 │   ├── data_dictionary.md     every feature: meaning, source, missing values, preprocessing
@@ -50,7 +55,7 @@ ml-decision-support-system/
 ├── docs/
 │   ├── project_brief.pdf      the course project brief
 │   └── requirements_checklist.md   each brief requirement and where it is met
-├── tests/               tests for the data, features, pipeline, selection, evaluation, models, tuning, decisions, model saving, robustness helpers and from-scratch tree
+├── tests/               tests for the data, features, pipeline, selection, evaluation, models, tuning, decisions, model saving, robustness helpers, app inputs and explanations, the app, and the from-scratch tree
 ├── check_env.py         checks the environment is set up correctly
 ├── check_data.py        checks the dataset is in place and shows the late rate
 └── requirements.txt     pinned library versions
@@ -96,6 +101,26 @@ Put the 9 CSV files directly in `data/raw/` (no subfolder). To check they are in
 
 ```bash
 python check_data.py
+```
+
+## The app
+
+From the project folder, with the virtual environment active:
+
+```bash
+streamlit run app/app.py
+```
+
+It opens at http://localhost:8501 and needs only the files in `models/`, not the raw dataset.
+
+- **Check an order**: enter an order as it is placed (the customer's and seller's states and the promised delivery days are required). The app shows the chance that it arrives late, whether to contact the customer at the chosen cost ratio, and which inputs raise or lower the chance. Two buttons fill in a real ordinary order and a real risky one.
+- **Check many orders**: upload a CSV with the columns of `app/sample_orders.csv`. The orders are ranked by risk, the riskiest share you choose is marked for contact, and orders the model cannot score are listed with the reason.
+- **About the model**: test results and the situations where the model is unreliable.
+
+The cost ratio in the sidebar sets the threshold (5×: 20%, 7×: 14%, 10×: 10%). After saving a new model, rebuild the app's reference data:
+
+```bash
+python -m src.order_inputs
 ```
 
 ## Tests
