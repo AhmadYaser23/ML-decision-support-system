@@ -1,0 +1,26 @@
+# Pinned versions so every experiment can be reproduced exactly.
+# All have wheels for macOS on Apple Silicon (arm64) and Python 3.12.
+
+# Data handling and numerics
+numpy==2.5.5
+pandas==3.1.2
+
+# Machine learning
+scikit-learn==1.10.0
+imbalanced-learn==0.14.2 # resampling (e.g. SMOTE) inside pipelines
+joblib==1.6.0            # saving and loading trained pipelines
+shap==0.54.1             # explaining individual predictions in the app
+
+# Plots
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# Notebooks
+jupyter==1.1.1
+ipykernel==7.4.0
+
+# Decision support app
+streamlit==1.68.0
+
+# Tests
+pytest==9.2.0

@@ -1,0 +1,109 @@
+# Machine Learning Decision Support System
+
+Semester project for Data Mining & Machine Learning.
+
+**Problem:** predict, at the moment an order is placed, whether it will be delivered late, so the store can act before the customer is let down. Full definition, error costs and metrics: [reports/problem_statement.md](reports/problem_statement.md).
+
+**Dataset:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce): about 100,000 real orders (2016–2018) in 9 linked tables. Licence CC BY-NC-SA 4.0.
+
+## Project structure
+
+```
+ml-decision-support-system/
+├── data/
+│   ├── raw/             original dataset, never modified
+│   └── processed/       data produced by the notebooks (split.csv: train/test assignment)
+├── notebooks/           EDA, experiments and final evaluation, in order
+│   ├── 01_eda.ipynb             exploratory data analysis and data-quality checks
+│   ├── 02_preprocessing.ipynb   the pipeline and leakage checks
+│   ├── 03_feature_selection.ipynb   feature groups, the month check, selection methods (experiment 2)
+│   ├── 04_scratch_decision_tree.ipynb   the from-scratch tree: worked example, verification, tracing
+│   └── 05_model_comparison.ipynb   baseline and six classifiers, random vs time-ordered CV, raw vs scaled (experiment 1)
+├── src/
+│   ├── config.py        paths, random seed, split sizes (shared everywhere)
+│   ├── data.py          loads the raw tables, defines the target, makes the train/test split
+│   ├── features.py      builds one row per order from information known at checkout
+│   ├── dataset.py       training/test loaders (the test set is guarded)
+│   ├── preprocessing.py leakage-safe preprocessing pipeline
+│   ├── selection.py     feature selection methods and feature groups
+│   ├── pipeline.py      full pipeline: preprocessor → selector → model
+│   ├── models.py        the baseline and classifiers compared, each in its full pipeline
+│   ├── evaluation.py    shared cross-validation folds (random and time-ordered) and metrics
+│   ├── plotting.py      shared chart style for all figures
+│   └── scratch/         Gini decision tree written with NumPy, and its check against scikit-learn
+├── models/              saved trained pipeline used by the app
+├── app/                 Streamlit decision support app
+├── reports/
+│   ├── problem_statement.md   decision, user, target, error costs, metrics, leakage rules
+│   ├── data_dictionary.md     every feature: meaning, source, missing values, preprocessing
+│   ├── experiment_log.md      every experiment, including unsuccessful ones
+│   ├── results/               fold-by-fold scores of every experiment (CSV)
+│   └── figures/               plots used in the technical report
+├── docs/
+│   ├── project_brief.pdf      the course project brief
+│   └── requirements_checklist.md   each brief requirement and where it is met
+├── tests/               tests for the data, features, pipeline, selection, evaluation, models and from-scratch tree
+├── check_env.py         checks the environment is set up correctly
+├── check_data.py        checks the dataset is in place and shows the late rate
+└── requirements.txt     pinned library versions
+```
+
+## Setup (macOS on Apple Silicon)
+
+Requires Python 3.12:
+
+```bash
+brew install python@3.12
+```
+
+From the project folder, create and activate a virtual environment, install the libraries, and check everything works:
+
+```bash
+python3.12 -m venv .venv
+```
+
+```bash
+source .venv/bin/activate
+```
+
+```bash
+pip install --upgrade pip
+```
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+python check_env.py
+```
+
+Run `source .venv/bin/activate` again in every new terminal before working on the project.
+
+## Dataset
+
+Download the dataset from Kaggle: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+
+Put the 9 CSV files directly in `data/raw/` (no subfolder). To check they are in place:
+
+```bash
+python check_data.py
+```
+
+## Tests
+
+```bash
+python -m pytest
+```
+
+## Development workflow
+
+Each piece of work is done on its own branch (`feat/...`, `fix/...`, `docs/...`, `chore/...`, `test/...`) with focused commits, and merged into `main` with a merge commit, so the history shows what each change was for.
+
+## Reproducibility
+
+All randomness (data splits, cross-validation folds, models, hyperparameter searches) uses the seed in `src/config.py`, and library versions are pinned in `requirements.txt`, so results can be reproduced exactly.
+
+## AI assistance
+
+An AI assistant (Claude, by Anthropic) helped with the code, analyses and documentation. The author directed the project, chose the problem and dataset, and reviewed and approved every step before the work moved on. The author can reproduce, explain and modify all of the code, as the project brief requires.
