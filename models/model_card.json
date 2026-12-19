@@ -1,0 +1,87 @@
+{
+ "model": "Logistic Regression",
+ "settings": {
+  "alpha": "1.0",
+  "class_weight": "None",
+  "max_iter": "2000"
+ },
+ "input_features": [
+  "purchase_weekday",
+  "purchase_hour",
+  "promised_days",
+  "handling_days",
+  "n_items",
+  "n_products",
+  "n_sellers",
+  "price_total",
+  "freight_total",
+  "freight_ratio",
+  "weight_total_g",
+  "volume_total_cm3",
+  "category",
+  "product_photos_qty",
+  "product_description_length",
+  "seller_id",
+  "customer_state",
+  "seller_state",
+  "same_state",
+  "distance_km",
+  "payment_type",
+  "payment_installments"
+ ],
+ "trained_on": {
+  "orders": 77176,
+  "late_rate": 0.0677,
+  "first_purchase": "2016-09-15",
+  "last_purchase": "2018-08-29"
+ },
+ "threshold": 0.2,
+ "cost_ratio": "5:1",
+ "thresholds_by_cost_ratio": {
+  "2:1": {
+   "threshold": 0.905,
+   "flagged": 0.0,
+   "saved_vs_flag_none": 0.0001
+  },
+  "3:1": {
+   "threshold": 0.755,
+   "flagged": 0.0002,
+   "saved_vs_flag_none": 0.0003
+  },
+  "5:1": {
+   "threshold": 0.195,
+   "flagged": 0.0391,
+   "saved_vs_flag_none": 0.0246
+  },
+  "7:1": {
+   "threshold": 0.14,
+   "flagged": 0.0974,
+   "saved_vs_flag_none": 0.0793
+  },
+  "10:1": {
+   "threshold": 0.105,
+   "flagged": 0.1722,
+   "saved_vs_flag_none": 0.1633
+  }
+ },
+ "threshold_note": "Chosen on random out-of-fold predictions of the training set; at 5:1 the model saves only a few percent of the cost of flagging no order, and on later orders it may save nothing.",
+ "test_results": {
+  "orders": 19294,
+  "late_rate": 0.0677,
+  "PR-AUC": 0.1655,
+  "ROC-AUC": 0.7307,
+  "Brier score": 0.0603,
+  "precision": 0.2485,
+  "recall": 0.1285,
+  "F1": 0.1694,
+  "flagged": 0.035,
+  "cost per order": 0.3302
+ },
+ "cross_validation_pr_auc": {
+  "random_folds": 0.1615,
+  "later_orders": 0.1521
+ },
+ "scores_are_probabilities": true,
+ "saved_on": "2026-12-19",
+ "scikit_learn_version": "1.10.0"
+}
