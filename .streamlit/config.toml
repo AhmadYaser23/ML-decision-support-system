@@ -1,0 +1,70 @@
+# Theme for the decision support app (app/app.py), after Apple's Human Interface
+# Guidelines: the system font, quiet surfaces, one accent colour, and the system
+# colours with a fixed meaning (green: lower risk than average, orange: above
+# average, red: contact the customer). Light and dark follow the system setting.
+# Every text colour has a contrast of at least 4.5:1 on its background (WCAG AA).
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+font = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+headingFont = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+baseFontSize = 16
+baseRadius = "0.75rem"
+buttonRadius = "full"
+showSidebarBorder = true
+
+[theme.light]
+primaryColor = "#0071E3"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F5F7"
+textColor = "#1D1D1F"
+borderColor = "#D2D2D7"
+linkColor = "#0066CC"
+redColor = "#FF3B30"
+orangeColor = "#FF9500"
+greenColor = "#34C759"
+blueColor = "#007AFF"
+grayColor = "#8E8E93"
+redTextColor = "#D70015"
+orangeTextColor = "#C93400"
+greenTextColor = "#1E7B34"
+blueTextColor = "#0066CC"
+grayTextColor = "#6E6E73"
+redBackgroundColor = "#FFEBEA"
+orangeBackgroundColor = "#FFF2E0"
+greenBackgroundColor = "#EAF7EE"
+blueBackgroundColor = "#E8F1FC"
+grayBackgroundColor = "#F2F2F7"
+dataframeHeaderBackgroundColor = "#F5F5F7"
+
+[theme.dark]
+primaryColor = "#0071E3"
+backgroundColor = "#161617"
+secondaryBackgroundColor = "#2C2C2E"
+textColor = "#F5F5F7"
+borderColor = "#3A3A3C"
+linkColor = "#409CFF"
+redColor = "#FF453A"
+orangeColor = "#FF9F0A"
+greenColor = "#30D158"
+blueColor = "#0A84FF"
+grayColor = "#98989D"
+redTextColor = "#FF6961"
+orangeTextColor = "#FFB340"
+greenTextColor = "#30DB5B"
+blueTextColor = "#409CFF"
+grayTextColor = "#AEAEB2"
+redBackgroundColor = "#3B1715"
+orangeBackgroundColor = "#3B2A12"
+greenBackgroundColor = "#123420"
+blueBackgroundColor = "#0E2A47"
+grayBackgroundColor = "#2C2C2E"
+dataframeHeaderBackgroundColor = "#1C1C1E"
