@@ -18,7 +18,8 @@ ml-decision-support-system/
 │   ├── 02_preprocessing.ipynb   the pipeline and leakage checks
 │   ├── 03_feature_selection.ipynb   feature groups, the month check, selection methods (experiment 2)
 │   ├── 04_scratch_decision_tree.ipynb   the from-scratch tree: worked example, verification, tracing
-│   └── 05_model_comparison.ipynb   baseline and six classifiers, random vs time-ordered CV, raw vs scaled (experiment 1)
+│   ├── 05_model_comparison.ipynb   baseline and six classifiers, random vs time-ordered CV, raw vs scaled (experiment 1)
+│   └── 06_fit_curves.ipynb         under- and overfitting: training vs validation, validation and learning curves
 ├── src/
 │   ├── config.py        paths, random seed, split sizes (shared everywhere)
 │   ├── data.py          loads the raw tables, defines the target, makes the train/test split
@@ -28,7 +29,7 @@ ml-decision-support-system/
 │   ├── selection.py     feature selection methods and feature groups
 │   ├── pipeline.py      full pipeline: preprocessor → selector → model
 │   ├── models.py        the baseline and classifiers compared, each in its full pipeline
-│   ├── evaluation.py    shared cross-validation folds (random and time-ordered) and metrics
+│   ├── evaluation.py    shared cross-validation folds (random and time-ordered), metrics, validation and learning curves
 │   ├── plotting.py      shared chart style for all figures
 │   └── scratch/         Gini decision tree written with NumPy, and its check against scikit-learn
 ├── models/              saved trained pipeline used by the app
