@@ -1,0 +1,54 @@
+{
+ "Logistic Regression": {
+  "adopted": false,
+  "best searched": {
+   "model__alpha": 10,
+   "model__class_weight": null
+  }
+ },
+ "SVM (linear)": {
+  "adopted": false,
+  "best searched": {
+   "model__C": 0.001,
+   "model__class_weight": "balanced"
+  }
+ },
+ "Naive Bayes": {
+  "adopted": false,
+  "best searched": {
+   "model__var_smoothing": 0.01,
+   "select": "PCA"
+  }
+ },
+ "KNN": {
+  "adopted": true,
+  "best searched": {
+   "model__n_neighbors": 1000,
+   "model__weights": "distance",
+   "select__k": 20
+  }
+ },
+ "Decision Tree": {
+  "adopted": true,
+  "best searched": {
+   "model__class_weight": "balanced",
+   "model__max_depth": 10,
+   "model__min_samples_leaf": 200
+  }
+ },
+ "Random Forest": {
+  "adopted": true,
+  "best searched": {
+   "model__class_weight": "balanced_subsample",
+   "model__max_features": 0.2,
+   "model__min_samples_leaf": 50
+  }
+ },
+ "SVM (RBF kernel)": {
+  "adopted": true,
+  "best searched": {
+   "model__estimator__C": 1,
+   "model__estimator__gamma": 0.003
+  }
+ }
+}
