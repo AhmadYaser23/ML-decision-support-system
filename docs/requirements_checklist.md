@@ -25,14 +25,14 @@ Status: **Done**, **Step N** (planned), or **Partly** (started, finished in a la
 | Investigate leakage | Problem statement §7; calendar-day target check; leakage experiments in `notebooks/02_preprocessing.ipynb` | Done |
 | Fixed stratified holdout test set | `data/processed/split.csv` (80/20, seed 42) | Done |
 | Preprocessing and feature selection fitted on training folds only | `Pipeline` in `src/pipeline.py` (preprocessor → selector → model); leakage checks in `notebooks/02_preprocessing.ipynb` | Done |
-| Test set untouched until final evaluation | `load_test()` in `src/dataset.py` refuses to run without `final=True` | Done (guard); used in Step 10 |
+| Test set untouched until final evaluation | `load_test()` in `src/dataset.py` refuses to run without `final=True`; loaded once, in `notebooks/08_final_evaluation.ipynb` §2, after the threshold and calibration decisions | Done |
 | ≥ 5 classifiers from KNN, NB, DT, RF, LR, SVM | All six in `src/models.py`, compared in `notebooks/05_model_comparison.ipynb` (random and time-ordered CV) | Done |
 | Compare against a simple baseline | Dummy classifier that always predicts the training late rate (PR-AUC 0.068), `notebooks/05_model_comparison.ipynb` | Done |
 | KNN or Gini decision tree from scratch (NumPy) | `GiniDecisionTree` in `src/scratch/decision_tree.py` | Done |
 | Verify it against a library implementation on the same inputs | vs `sklearn.tree.DecisionTreeClassifier(criterion="gini")`: `src/scratch/verify.py`, `tests/test_decision_tree.py`, `notebooks/04_scratch_decision_tree.ipynb` (no mismatches; differences only at exact ties) | Done |
 | Streamlit or Flask interface for unseen inputs | Streamlit app, `app/` | Step 12 |
 | Show predictions and confidence scores | App | Step 12 |
-| Explain limitations; don't present uncalibrated scores as probabilities | Calibration check (Step 10); app wording | Step 10, 12 |
+| Explain limitations; don't present uncalibrated scores as probabilities | Calibration checked on out-of-fold and test predictions (`notebooks/08_final_evaluation.ipynb` §1.3, §2.1: calibrated for the training period, not for later months); limits in §3; app wording in Step 12 | Partly (Step 12: app) |
 
 ## 3. Controlled experiments
 
@@ -41,7 +41,7 @@ Status: **Done**, **Step N** (planned), or **Partly** (started, finished in a la
 | 1 | Raw vs scaled features for distance-based models (KNN, SVM), explaining the difference | `notebooks/05_model_comparison.ipynb` §3: share of the squared distance per column, raw vs scaled vs log + scaled for KNN and the SVM; experiment log E30 | Done |
 | 2 | All features vs a selected subset or PCA, with method and performance change | `notebooks/03_feature_selection.ipynb`: feature-group ablation, `purchase_month` under time-ordered validation, ANOVA / mutual information / L1 / RFE / PCA for 4 models, number-of-columns curve; experiment log E14–E22 | Done |
 | 3 | Tune hyperparameters with cross-validation; show under- and overfitting (training vs validation) | `notebooks/06_fit_curves.ipynb`: training vs validation for six models, validation curves (random and time-ordered), learning curves; `notebooks/07_tuning.ipynb`: grid search with time-ordered CV (`src/tuning.py`), adoption rule, training vs validation of the tuned models, final model; experiment log E33–E43 | Done |
-| 4 | Precision, recall, F1, ROC-AUC, confusion matrices; threshold from validation data and the cost of errors | Out-of-fold predictions, cost matrix | Step 10 |
+| 4 | Precision, recall, F1, ROC-AUC, confusion matrices; threshold from validation data and the cost of errors | `notebooks/08_final_evaluation.ipynb`: threshold from out-of-fold predictions and the 5:1 cost (`src/decision.py`), cost ratios 2:1–10:1, calibration; one test-set evaluation with bootstrap intervals, confusion matrices at 0.2 and 0.5, PR and ROC curves, references, error analysis; experiment log E44–E51 | Done |
 | 5 | Robustness to missing values, noise and distribution change on copies of evaluation data; failure cases | Perturbed copies; time-based split | Step 11 |
 
 ## 4. Deliverables
@@ -77,7 +77,7 @@ Status: **Done**, **Step N** (planned), or **Partly** (started, finished in a la
 | 7 | Baseline + 6 classifiers with cross-validation (random and time-ordered); raw vs scaled (experiment 1) (done) |
 | 8 | Under- and overfitting: validation and learning curves (done) |
 | 9 | Hyperparameter tuning (experiment 3) (done) |
-| 10 | Final evaluation: metrics, confusion matrices, cost-based threshold, calibration, error analysis (experiment 4) |
+| 10 | Final evaluation: metrics, confusion matrices, cost-based threshold, calibration, error analysis (experiment 4) (done) |
 | 11 | Robustness: missing values, noise, distribution change, time-based split (experiment 5) |
 | 12 | Streamlit app |
 | 13 | Report, contribution statement, defense preparation |
