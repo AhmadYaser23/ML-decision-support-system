@@ -99,3 +99,32 @@ def build_models(*, memory=None) -> dict:
         "SVM (RBF kernel)": build_pipeline(Subsampled(SVC(class_weight="balanced")), memory=memory),
         "SVM (linear)": build_pipeline(LinearSVC(class_weight="balanced", C=0.1), memory=memory),
     }
+
+
+# Step 9 (notebooks/07_tuning.ipynb, experiment log E39-E43). A searched setting replaced the
+# Step 7 setting only when it beat it on later orders (time-ordered folds) by more than one
+# standard error of the fold-by-fold difference. Logistic Regression, the linear SVM and
+# Naive Bayes gained less than that, so they keep their Step 7 settings.
+TUNED_SETTINGS = {
+    "KNN": {"model__n_neighbors": 1000, "model__weights": "distance", "select__k": 20},
+    "Decision Tree": {"model__max_depth": 10, "model__min_samples_leaf": 200, "model__class_weight": "balanced"},
+    "Random Forest": {"model__min_samples_leaf": 50, "model__max_features": 0.2,
+                      "model__class_weight": "balanced_subsample"},
+    "SVM (RBF kernel)": {"model__estimator__C": 1, "model__estimator__gamma": 0.003},
+}
+
+# The model taken to the final test (Step 10): best on later orders, tied with the tuned RBF
+# SVM, and the simplest and fastest of the two, with probability outputs.
+FINAL_MODEL = "Logistic Regression"
+
+
+def build_tuned_models(*, memory=None) -> dict:
+    """Every model with its Step 9 settings (Step 7 settings where tuning did not help).
+
+    The from-scratch tree keeps its Step 7 settings: it has no class weights,
+    which the tuned scikit-learn tree uses.
+    """
+    models = build_models(memory=memory)
+    for name, settings in TUNED_SETTINGS.items():
+        models[name].set_params(**settings)
+    return models

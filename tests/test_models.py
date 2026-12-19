@@ -4,7 +4,7 @@ import pytest
 from sklearn.linear_model import LogisticRegression
 from sklearn.svm import SVC
 
-from src.models import Subsampled, build_models
+from src.models import FINAL_MODEL, TUNED_SETTINGS, Subsampled, build_models, build_tuned_models
 from tests.fakes import fake_orders
 
 
@@ -29,3 +29,16 @@ def test_every_model_fits_and_scores_new_orders(name):
     new = X.iloc[500:]
     scores = model.predict_proba(new)[:, 1] if hasattr(model, "predict_proba") else model.decision_function(new)
     assert scores.shape == (100,) and np.isfinite(scores).all()
+
+
+def test_tuned_models_change_only_the_tuned_settings():
+    default, tuned = build_models(), build_tuned_models()
+    assert set(tuned) == set(default) and FINAL_MODEL in tuned
+    for name in tuned:
+        before = default[name].get_params()
+        # Leaf settings only (scalars); whole steps such as "model" change whenever a setting inside
+        # them does. Compared by repr, so that missing_values=nan counts as unchanged.
+        changed = {key for key, value in tuned[name].get_params().items()
+                   if isinstance(value, (int, float, str, type(None))) and repr(value) != repr(before[key])}
+        assert changed <= set(TUNED_SETTINGS.get(name, {})), name
+    assert tuned["KNN"].get_params()["model__n_neighbors"] == 1000
