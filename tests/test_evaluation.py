@@ -2,8 +2,10 @@
 import pandas as pd
 from sklearn.dummy import DummyClassifier
 from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
 
-from src.evaluation import cv_scores, make_cv, make_time_cv, sort_by_time, summarize
+from src.evaluation import (cv_scores, learning_curve_scores, make_cv, make_time_cv, sort_by_time, summarize,
+                            validation_curve_scores)
 from src.pipeline import build_pipeline
 from tests.fakes import fake_orders
 
@@ -49,3 +51,22 @@ def test_time_ordered_folds_validate_on_later_orders():
     assert (y_time.to_numpy() == y.to_numpy()[::-1]).all()
     for train, val in make_time_cv().split(X_time):
         assert train.max() < val.min()
+
+
+def test_validation_curve_shows_a_deep_tree_overfitting():
+    X, y = fake_orders(n=600)
+    pipeline = build_pipeline(DecisionTreeClassifier(random_state=0))
+    curve = validation_curve_scores(pipeline, X, y, "model__max_depth", [1, None])
+    assert len(curve) == 10 and list(curve["fold"][:5]) == [1, 2, 3, 4, 5]
+    assert curve["value"].iloc[0] == 1 and curve["value"].iloc[-1] is None
+    stump, fully_grown = curve.iloc[:5].mean(numeric_only=True), curve.iloc[5:].mean(numeric_only=True)
+    # The fully grown tree fits its training orders far better than new ones, and than the stump does.
+    assert fully_grown["train_pr_auc"] > fully_grown["val_pr_auc"] + 0.3
+    assert fully_grown["train_pr_auc"] > stump["train_pr_auc"]
+
+
+def test_learning_curve_grows_the_training_fold():
+    X, y = fake_orders(n=600)
+    curve = learning_curve_scores(build_pipeline(LogisticRegression()), X, y, [0.5, 1.0])
+    assert sorted(curve["train_rows"].unique()) == [240, 480]
+    assert curve[["train_pr_auc", "val_pr_auc"]].stack().between(0, 1).all()

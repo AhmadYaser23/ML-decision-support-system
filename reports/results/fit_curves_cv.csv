@@ -1,0 +1,571 @@
+fold,val_pr_auc,train_pr_auc,val_roc_auc,train_roc_auc,fit_seconds,model,experiment,scheme,value,step,setting,train_rows
+1,0.17215300462571986,0.20738434984531515,0.7252023991591782,0.7554291629400709,0.6533324718475342,Logistic Regression,step 7 settings,random,,,,
+2,0.16414562414015313,0.2160012844476219,0.721862138446755,0.7590335623765885,0.9493577480316162,Logistic Regression,step 7 settings,random,,,,
+3,0.15160477891946544,0.221848718102665,0.7141427293674835,0.7618882465964331,0.7298750877380371,Logistic Regression,step 7 settings,random,,,,
+4,0.16123869272423202,0.2171948263524412,0.7315483572789452,0.7571663912791822,0.8227877616882324,Logistic Regression,step 7 settings,random,,,,
+5,0.15836738062993005,0.21939869183396912,0.7183864958453631,0.7599049291285789,0.5196905136108398,Logistic Regression,step 7 settings,random,,,,
+1,0.17384062812662238,0.2218091374849338,0.7283064508628124,0.7673480583937833,0.6367571353912354,SVM (linear),step 7 settings,random,,,,
+2,0.16548082145129672,0.22649142437441766,0.725106217435686,0.7677290502551231,0.7870509624481201,SVM (linear),step 7 settings,random,,,,
+3,0.15165603109764553,0.23075652541852804,0.7162245844569096,0.7687807563418448,1.055772066116333,SVM (linear),step 7 settings,random,,,,
+4,0.16202562672603976,0.22723047772544128,0.7334674198922031,0.7654884947903954,1.0285027027130127,SVM (linear),step 7 settings,random,,,,
+5,0.15677556229735357,0.22786374443429191,0.7196882789819662,0.7667762092287175,0.644913911819458,SVM (linear),step 7 settings,random,,,,
+1,0.1446476489980028,0.20055737611317948,0.6750440142599559,0.7143467805726325,0.3751378059387207,Naive Bayes,step 7 settings,random,,,,
+2,0.1338691951879949,0.2118160331487095,0.6673204079121932,0.719501219338128,0.3528902530670166,Naive Bayes,step 7 settings,random,,,,
+3,0.1259290717858828,0.20766360031771833,0.6601271816220062,0.7174362307167588,0.4739391803741455,Naive Bayes,step 7 settings,random,,,,
+4,0.12546355362110675,0.20756857589633704,0.6716834191740011,0.7166458995032474,0.3385143280029297,Naive Bayes,step 7 settings,random,,,,
+5,0.12808516047106178,0.2103595511778294,0.6663441387601294,0.7161284694203018,0.3087732791900635,Naive Bayes,step 7 settings,random,,,,
+1,0.1455998926552145,0.21386664152172497,0.6874626127927697,0.7896392856739047,0.32268452644348145,KNN,step 7 settings,random,,,,
+2,0.1429587457165933,0.22042300905260967,0.688635449258689,0.7905877028730524,0.3257882595062256,KNN,step 7 settings,random,,,,
+3,0.14050386952519645,0.22694301113040527,0.6893917227207891,0.792911050311971,0.32349443435668945,KNN,step 7 settings,random,,,,
+4,0.13339933372544666,0.21706932106836224,0.6837223151377717,0.7846791750554349,0.4763631820678711,KNN,step 7 settings,random,,,,
+5,0.1513093917585341,0.2206885583084082,0.6954938690020672,0.7922432281180676,0.3513803482055664,KNN,step 7 settings,random,,,,
+1,0.14103735802513287,0.21652893942653403,0.6801385402811863,0.7641290991252639,0.8452105522155762,Decision Tree,step 7 settings,random,,,,
+2,0.13644335063287255,0.22038509186477376,0.6668692040924219,0.7555670716813985,0.8807463645935059,Decision Tree,step 7 settings,random,,,,
+3,0.13213871024626814,0.22577875705387748,0.6739266369854132,0.7561566814826455,0.9821991920471191,Decision Tree,step 7 settings,random,,,,
+4,0.13002967720153372,0.22795031417213577,0.6684682012694887,0.7547626364610436,1.146949052810669,Decision Tree,step 7 settings,random,,,,
+5,0.14492295904347968,0.21975631539224613,0.6884269133780359,0.7616291015196813,0.7669751644134521,Decision Tree,step 7 settings,random,,,,
+1,0.18849358314887374,0.4655271675854253,0.7271145114848984,0.9146100512968859,15.345157623291016,Random Forest,step 7 settings,random,,,,
+2,0.17179791604660832,0.4731390612414547,0.7222275570156043,0.9164947618798714,19.232868432998657,Random Forest,step 7 settings,random,,,,
+3,0.17831160423843612,0.48094558819784117,0.7255708542947489,0.9152827146302271,16.407925844192505,Random Forest,step 7 settings,random,,,,
+4,0.17359044293894238,0.472536803721122,0.7318080405385186,0.9170412537173406,17.30795454978943,Random Forest,step 7 settings,random,,,,
+5,0.19607735672599694,0.4855554800216001,0.7272563344077767,0.9162717305976823,17.68580651283264,Random Forest,step 7 settings,random,,,,
+1,0.07899355074302006,0.10325689841233536,,,,Decision Tree,validation curve,random,1,0.0,model__max_depth,
+2,0.07927205802156337,0.10451902243094553,,,,Decision Tree,validation curve,random,1,0.0,model__max_depth,
+3,0.08188705241002961,0.10430634520013783,,,,Decision Tree,validation curve,random,1,0.0,model__max_depth,
+4,0.08166708068007666,0.10410183266518108,,,,Decision Tree,validation curve,random,1,0.0,model__max_depth,
+5,0.07679534086097477,0.07997060471362438,,,,Decision Tree,validation curve,random,1,0.0,model__max_depth,
+1,0.09128572799392201,0.11928280197877955,,,,Decision Tree,validation curve,random,2,1.0,model__max_depth,
+2,0.09192046753063376,0.12221746988286061,,,,Decision Tree,validation curve,random,2,1.0,model__max_depth,
+3,0.09363035078956271,0.12186363774741574,,,,Decision Tree,validation curve,random,2,1.0,model__max_depth,
+4,0.09292461216642223,0.11764028966498652,,,,Decision Tree,validation curve,random,2,1.0,model__max_depth,
+5,0.09306467053919769,0.09637371627156499,,,,Decision Tree,validation curve,random,2,1.0,model__max_depth,
+1,0.10706566349527492,0.13983573106181346,,,,Decision Tree,validation curve,random,3,2.0,model__max_depth,
+2,0.1118679388814499,0.14246912136658046,,,,Decision Tree,validation curve,random,3,2.0,model__max_depth,
+3,0.10875703699994761,0.1413923757517773,,,,Decision Tree,validation curve,random,3,2.0,model__max_depth,
+4,0.10995604355809604,0.13869973642662986,,,,Decision Tree,validation curve,random,3,2.0,model__max_depth,
+5,0.11010307393528668,0.13024477752147298,,,,Decision Tree,validation curve,random,3,2.0,model__max_depth,
+1,0.12053290872877226,0.1561198946068865,,,,Decision Tree,validation curve,random,4,3.0,model__max_depth,
+2,0.12787583519442888,0.1598483864836706,,,,Decision Tree,validation curve,random,4,3.0,model__max_depth,
+3,0.11576734766337651,0.1583959405624693,,,,Decision Tree,validation curve,random,4,3.0,model__max_depth,
+4,0.12121260692040231,0.15792210529070047,,,,Decision Tree,validation curve,random,4,3.0,model__max_depth,
+5,0.12300738392516367,0.14839169999455865,,,,Decision Tree,validation curve,random,4,3.0,model__max_depth,
+1,0.13526554418472345,0.19151968601731073,,,,Decision Tree,validation curve,random,6,4.0,model__max_depth,
+2,0.13424582552208958,0.1882585441368582,,,,Decision Tree,validation curve,random,6,4.0,model__max_depth,
+3,0.13602663834482273,0.19265780969033622,,,,Decision Tree,validation curve,random,6,4.0,model__max_depth,
+4,0.13172621223634035,0.19863292155832182,,,,Decision Tree,validation curve,random,6,4.0,model__max_depth,
+5,0.15314961604082739,0.194969611601749,,,,Decision Tree,validation curve,random,6,4.0,model__max_depth,
+1,0.14103735802513287,0.21652893942653403,,,,Decision Tree,validation curve,random,8,5.0,model__max_depth,
+2,0.13644335063287255,0.22038509186477376,,,,Decision Tree,validation curve,random,8,5.0,model__max_depth,
+3,0.13213871024626814,0.22577875705387748,,,,Decision Tree,validation curve,random,8,5.0,model__max_depth,
+4,0.13002967720153372,0.22795031417213577,,,,Decision Tree,validation curve,random,8,5.0,model__max_depth,
+5,0.14492295904347968,0.21975631539224613,,,,Decision Tree,validation curve,random,8,5.0,model__max_depth,
+1,0.14240977496476598,0.24089080433999424,,,,Decision Tree,validation curve,random,10,6.0,model__max_depth,
+2,0.13514589302944302,0.25146635875735124,,,,Decision Tree,validation curve,random,10,6.0,model__max_depth,
+3,0.13271771783284375,0.26115349520438486,,,,Decision Tree,validation curve,random,10,6.0,model__max_depth,
+4,0.12164344508098868,0.2548183587238401,,,,Decision Tree,validation curve,random,10,6.0,model__max_depth,
+5,0.14405058993189707,0.24651218661408406,,,,Decision Tree,validation curve,random,10,6.0,model__max_depth,
+1,0.13805223686944673,0.2694690606856276,,,,Decision Tree,validation curve,random,12,7.0,model__max_depth,
+2,0.1312983135242679,0.2689322088713366,,,,Decision Tree,validation curve,random,12,7.0,model__max_depth,
+3,0.12326897835819023,0.28555799265465637,,,,Decision Tree,validation curve,random,12,7.0,model__max_depth,
+4,0.11695902461290328,0.272595519649655,,,,Decision Tree,validation curve,random,12,7.0,model__max_depth,
+5,0.1414988899879078,0.2720064890792101,,,,Decision Tree,validation curve,random,12,7.0,model__max_depth,
+1,0.14254634563243682,0.2959511903775171,,,,Decision Tree,validation curve,random,15,8.0,model__max_depth,
+2,0.12381486977448629,0.2914382470536248,,,,Decision Tree,validation curve,random,15,8.0,model__max_depth,
+3,0.12100813985174966,0.3146430776539916,,,,Decision Tree,validation curve,random,15,8.0,model__max_depth,
+4,0.11415255243919861,0.2926713091166513,,,,Decision Tree,validation curve,random,15,8.0,model__max_depth,
+5,0.1364624189925604,0.2959549201100298,,,,Decision Tree,validation curve,random,15,8.0,model__max_depth,
+1,0.13326085138442606,0.305184844316574,,,,Decision Tree,validation curve,random,20,9.0,model__max_depth,
+2,0.11961343983933438,0.2997328328141363,,,,Decision Tree,validation curve,random,20,9.0,model__max_depth,
+3,0.11711617081246857,0.32840633528820756,,,,Decision Tree,validation curve,random,20,9.0,model__max_depth,
+4,0.1071669298340723,0.3113996737266337,,,,Decision Tree,validation curve,random,20,9.0,model__max_depth,
+5,0.1315667681432347,0.31208138468090973,,,,Decision Tree,validation curve,random,20,9.0,model__max_depth,
+1,0.13116349594954135,0.30831212547212616,,,,Decision Tree,validation curve,random,none,10.0,model__max_depth,
+2,0.11508491504845736,0.30275926558312427,,,,Decision Tree,validation curve,random,none,10.0,model__max_depth,
+3,0.11466079340834542,0.3351234714358077,,,,Decision Tree,validation curve,random,none,10.0,model__max_depth,
+4,0.1039992850406139,0.3132460904901308,,,,Decision Tree,validation curve,random,none,10.0,model__max_depth,
+5,0.12514942889609718,0.31697022361946514,,,,Decision Tree,validation curve,random,none,10.0,model__max_depth,
+1,0.03848543989201962,0.09159244923696916,,,,Decision Tree,validation curve,time-ordered,1,0.0,model__max_depth,
+2,0.09302063063448074,0.07240408847069923,,,,Decision Tree,validation curve,time-ordered,1,0.0,model__max_depth,
+3,0.15125135455572522,0.0875756283230204,,,,Decision Tree,validation curve,time-ordered,1,0.0,model__max_depth,
+4,0.049859133822265145,0.0984647504490617,,,,Decision Tree,validation curve,time-ordered,1,0.0,model__max_depth,
+5,0.03433970900839691,0.08910219076969145,,,,Decision Tree,validation curve,time-ordered,1,0.0,model__max_depth,
+1,0.04360983849165608,0.10833454366820491,,,,Decision Tree,validation curve,time-ordered,2,1.0,model__max_depth,
+2,0.09881522820147004,0.08601893482721534,,,,Decision Tree,validation curve,time-ordered,2,1.0,model__max_depth,
+3,0.19282951595794678,0.09838545900508902,,,,Decision Tree,validation curve,time-ordered,2,1.0,model__max_depth,
+4,0.05263068027666478,0.15027526838773103,,,,Decision Tree,validation curve,time-ordered,2,1.0,model__max_depth,
+5,0.03460977516965536,0.12981206190324576,,,,Decision Tree,validation curve,time-ordered,2,1.0,model__max_depth,
+1,0.04408594769939742,0.11807073521393582,,,,Decision Tree,validation curve,time-ordered,3,2.0,model__max_depth,
+2,0.10899618221812876,0.11204178325698275,,,,Decision Tree,validation curve,time-ordered,3,2.0,model__max_depth,
+3,0.21579983209190992,0.13173395212883968,,,,Decision Tree,validation curve,time-ordered,3,2.0,model__max_depth,
+4,0.0709446594439513,0.17069473111449252,,,,Decision Tree,validation curve,time-ordered,3,2.0,model__max_depth,
+5,0.039774261657607474,0.15225064376668712,,,,Decision Tree,validation curve,time-ordered,3,2.0,model__max_depth,
+1,0.048196629720154746,0.13014880510247398,,,,Decision Tree,validation curve,time-ordered,4,3.0,model__max_depth,
+2,0.11328715058191939,0.12548338668993864,,,,Decision Tree,validation curve,time-ordered,4,3.0,model__max_depth,
+3,0.23378808784889704,0.1551262011010778,,,,Decision Tree,validation curve,time-ordered,4,3.0,model__max_depth,
+4,0.07262304206946463,0.2024399514829388,,,,Decision Tree,validation curve,time-ordered,4,3.0,model__max_depth,
+5,0.04381999026472213,0.16949504399289655,,,,Decision Tree,validation curve,time-ordered,4,3.0,model__max_depth,
+1,0.04880832346495947,0.17354279194116357,,,,Decision Tree,validation curve,time-ordered,6,4.0,model__max_depth,
+2,0.11067916437486042,0.13837896574944397,,,,Decision Tree,validation curve,time-ordered,6,4.0,model__max_depth,
+3,0.24052671236886436,0.1906454284973137,,,,Decision Tree,validation curve,time-ordered,6,4.0,model__max_depth,
+4,0.0926363906268926,0.2404174325308857,,,,Decision Tree,validation curve,time-ordered,6,4.0,model__max_depth,
+5,0.04742970716129703,0.20086210801935972,,,,Decision Tree,validation curve,time-ordered,6,4.0,model__max_depth,
+1,0.04779147802250521,0.19598915275579765,,,,Decision Tree,validation curve,time-ordered,8,5.0,model__max_depth,
+2,0.11407268004793118,0.168120799364616,,,,Decision Tree,validation curve,time-ordered,8,5.0,model__max_depth,
+3,0.23179283893541125,0.20980541762724456,,,,Decision Tree,validation curve,time-ordered,8,5.0,model__max_depth,
+4,0.10381047959730987,0.2681368971872898,,,,Decision Tree,validation curve,time-ordered,8,5.0,model__max_depth,
+5,0.0455141928227151,0.2376079512724312,,,,Decision Tree,validation curve,time-ordered,8,5.0,model__max_depth,
+1,0.04750653966737176,0.22198196676185689,,,,Decision Tree,validation curve,time-ordered,10,6.0,model__max_depth,
+2,0.11258000596653782,0.18718512419904323,,,,Decision Tree,validation curve,time-ordered,10,6.0,model__max_depth,
+3,0.21644028609545224,0.24108296552519567,,,,Decision Tree,validation curve,time-ordered,10,6.0,model__max_depth,
+4,0.09795108176456714,0.30085939732721084,,,,Decision Tree,validation curve,time-ordered,10,6.0,model__max_depth,
+5,0.04280228138658751,0.2720304488906753,,,,Decision Tree,validation curve,time-ordered,10,6.0,model__max_depth,
+1,0.04572439668238163,0.23071833556031981,,,,Decision Tree,validation curve,time-ordered,12,7.0,model__max_depth,
+2,0.10733120640454363,0.2007811293045505,,,,Decision Tree,validation curve,time-ordered,12,7.0,model__max_depth,
+3,0.21343252331445076,0.2613616337359621,,,,Decision Tree,validation curve,time-ordered,12,7.0,model__max_depth,
+4,0.09417500031233708,0.32121703628401527,,,,Decision Tree,validation curve,time-ordered,12,7.0,model__max_depth,
+5,0.0427396537106512,0.3071742716085582,,,,Decision Tree,validation curve,time-ordered,12,7.0,model__max_depth,
+1,0.04582561344033707,0.2339302197861848,,,,Decision Tree,validation curve,time-ordered,15,8.0,model__max_depth,
+2,0.10444740934532692,0.20680439595336064,,,,Decision Tree,validation curve,time-ordered,15,8.0,model__max_depth,
+3,0.20642095411028152,0.2780576297169569,,,,Decision Tree,validation curve,time-ordered,15,8.0,model__max_depth,
+4,0.09256002573315641,0.33875838307177497,,,,Decision Tree,validation curve,time-ordered,15,8.0,model__max_depth,
+5,0.04425349972161212,0.33286907857555165,,,,Decision Tree,validation curve,time-ordered,15,8.0,model__max_depth,
+1,0.044173494469273725,0.24545111511562762,,,,Decision Tree,validation curve,time-ordered,20,9.0,model__max_depth,
+2,0.10193538483891183,0.22823122420252354,,,,Decision Tree,validation curve,time-ordered,20,9.0,model__max_depth,
+3,0.1992803548080549,0.2819912038801707,,,,Decision Tree,validation curve,time-ordered,20,9.0,model__max_depth,
+4,0.09407609067028844,0.34395975031457876,,,,Decision Tree,validation curve,time-ordered,20,9.0,model__max_depth,
+5,0.04289638448719253,0.3470854302735631,,,,Decision Tree,validation curve,time-ordered,20,9.0,model__max_depth,
+1,0.04448868584421303,0.24503125207340812,,,,Decision Tree,validation curve,time-ordered,none,10.0,model__max_depth,
+2,0.10026290430968943,0.2310769529001298,,,,Decision Tree,validation curve,time-ordered,none,10.0,model__max_depth,
+3,0.19693959872542297,0.2840063722623342,,,,Decision Tree,validation curve,time-ordered,none,10.0,model__max_depth,
+4,0.0919163625551497,0.34347912295166216,,,,Decision Tree,validation curve,time-ordered,none,10.0,model__max_depth,
+5,0.04199715362557481,0.34805368605495435,,,,Decision Tree,validation curve,time-ordered,none,10.0,model__max_depth,
+1,0.1587887194823474,0.19848790653220988,,,,KNN,validation curve,random,400,0.0,model__n_neighbors,
+2,0.1498687655277742,0.20191652404561394,,,,KNN,validation curve,random,400,0.0,model__n_neighbors,
+3,0.15359977537188593,0.2024395076317892,,,,KNN,validation curve,random,400,0.0,model__n_neighbors,
+4,0.14622888986127935,0.21146348229703488,,,,KNN,validation curve,random,400,0.0,model__n_neighbors,
+5,0.15753872594426443,0.20719186360238315,,,,KNN,validation curve,random,400,0.0,model__n_neighbors,
+1,0.15757069156172215,0.2054915339515633,,,,KNN,validation curve,random,200,1.0,model__n_neighbors,
+2,0.1512540827006825,0.2099669310937787,,,,KNN,validation curve,random,200,1.0,model__n_neighbors,
+3,0.1522004171989232,0.210935391590488,,,,KNN,validation curve,random,200,1.0,model__n_neighbors,
+4,0.1458572219762663,0.21689638712502204,,,,KNN,validation curve,random,200,1.0,model__n_neighbors,
+5,0.1576929223614449,0.2043943611606587,,,,KNN,validation curve,random,200,1.0,model__n_neighbors,
+1,0.1525442602645101,0.20868950512717702,,,,KNN,validation curve,random,100,2.0,model__n_neighbors,
+2,0.14981404750655403,0.21352638727742745,,,,KNN,validation curve,random,100,2.0,model__n_neighbors,
+3,0.14627181225459238,0.219591760994021,,,,KNN,validation curve,random,100,2.0,model__n_neighbors,
+4,0.1412741929144135,0.2168735144952998,,,,KNN,validation curve,random,100,2.0,model__n_neighbors,
+5,0.15906508254834958,0.21442294617936608,,,,KNN,validation curve,random,100,2.0,model__n_neighbors,
+1,0.1455998926552145,0.21386664152172497,,,,KNN,validation curve,random,50,3.0,model__n_neighbors,
+2,0.1429587457165933,0.22042300905260967,,,,KNN,validation curve,random,50,3.0,model__n_neighbors,
+3,0.14050386952519645,0.22694301113040527,,,,KNN,validation curve,random,50,3.0,model__n_neighbors,
+4,0.13339933372544666,0.21706932106836224,,,,KNN,validation curve,random,50,3.0,model__n_neighbors,
+5,0.1513093917585341,0.2206885583084082,,,,KNN,validation curve,random,50,3.0,model__n_neighbors,
+1,0.135219332331119,0.21957567435145725,,,,KNN,validation curve,random,25,4.0,model__n_neighbors,
+2,0.1294212223343773,0.2333386573384562,,,,KNN,validation curve,random,25,4.0,model__n_neighbors,
+3,0.12642698892805876,0.23625668242014025,,,,KNN,validation curve,random,25,4.0,model__n_neighbors,
+4,0.12379115679367614,0.22665109650953674,,,,KNN,validation curve,random,25,4.0,model__n_neighbors,
+5,0.13570004052962908,0.23414166793452237,,,,KNN,validation curve,random,25,4.0,model__n_neighbors,
+1,0.11395791429569815,0.24594348306230387,,,,KNN,validation curve,random,10,5.0,model__n_neighbors,
+2,0.11532095409437843,0.2558131675189412,,,,KNN,validation curve,random,10,5.0,model__n_neighbors,
+3,0.11384298301324146,0.2593825763701292,,,,KNN,validation curve,random,10,5.0,model__n_neighbors,
+4,0.11085233339255396,0.2614292648230002,,,,KNN,validation curve,random,10,5.0,model__n_neighbors,
+5,0.1099275526670526,0.2571869669377348,,,,KNN,validation curve,random,10,5.0,model__n_neighbors,
+1,0.09609754741237712,0.2913560211120615,,,,KNN,validation curve,random,5,6.0,model__n_neighbors,
+2,0.10227423465714429,0.29148890551096096,,,,KNN,validation curve,random,5,6.0,model__n_neighbors,
+3,0.1038972738420679,0.2967854505338278,,,,KNN,validation curve,random,5,6.0,model__n_neighbors,
+4,0.09350786505154231,0.31849203797890263,,,,KNN,validation curve,random,5,6.0,model__n_neighbors,
+5,0.09492614546871334,0.29444614075146447,,,,KNN,validation curve,random,5,6.0,model__n_neighbors,
+1,0.07873740654162481,0.5351675730283859,,,,KNN,validation curve,random,1,7.0,model__n_neighbors,
+2,0.08246812263998085,0.5156006538772102,,,,KNN,validation curve,random,1,7.0,model__n_neighbors,
+3,0.07967034181337714,0.5308567673422474,,,,KNN,validation curve,random,1,7.0,model__n_neighbors,
+4,0.07464174057183134,0.7277691165106246,,,,KNN,validation curve,random,1,7.0,model__n_neighbors,
+5,0.0764421300789194,0.5139521548124828,,,,KNN,validation curve,random,1,7.0,model__n_neighbors,
+1,0.04599080122275785,0.17710837433442037,,,,KNN,validation curve,time-ordered,400,0.0,model__n_neighbors,
+2,0.119034382404856,0.17139701333198065,,,,KNN,validation curve,time-ordered,400,0.0,model__n_neighbors,
+3,0.25594036528139513,0.20135800713511753,,,,KNN,validation curve,time-ordered,400,0.0,model__n_neighbors,
+4,0.11171937598029771,0.274487305995044,,,,KNN,validation curve,time-ordered,400,0.0,model__n_neighbors,
+5,0.04761639954976979,0.2379517315527729,,,,KNN,validation curve,time-ordered,400,0.0,model__n_neighbors,
+1,0.045066613437065986,0.17257507557645557,,,,KNN,validation curve,time-ordered,200,1.0,model__n_neighbors,
+2,0.11713637231643412,0.16675098415413125,,,,KNN,validation curve,time-ordered,200,1.0,model__n_neighbors,
+3,0.25006497324807037,0.20470056734291048,,,,KNN,validation curve,time-ordered,200,1.0,model__n_neighbors,
+4,0.11378085422796413,0.2759730403949737,,,,KNN,validation curve,time-ordered,200,1.0,model__n_neighbors,
+5,0.04666916887203651,0.24367792830801244,,,,KNN,validation curve,time-ordered,200,1.0,model__n_neighbors,
+1,0.043529789712170766,0.17404985628965916,,,,KNN,validation curve,time-ordered,100,2.0,model__n_neighbors,
+2,0.11310326550808293,0.15956932420241404,,,,KNN,validation curve,time-ordered,100,2.0,model__n_neighbors,
+3,0.23719877277046664,0.20996474797903183,,,,KNN,validation curve,time-ordered,100,2.0,model__n_neighbors,
+4,0.1231361789883319,0.27441914178974136,,,,KNN,validation curve,time-ordered,100,2.0,model__n_neighbors,
+5,0.0458535991697728,0.24519465098502644,,,,KNN,validation curve,time-ordered,100,2.0,model__n_neighbors,
+1,0.04310129397581534,0.169144287620063,,,,KNN,validation curve,time-ordered,50,3.0,model__n_neighbors,
+2,0.10693678657557366,0.16446645585975853,,,,KNN,validation curve,time-ordered,50,3.0,model__n_neighbors,
+3,0.2222330991682056,0.21158752007934148,,,,KNN,validation curve,time-ordered,50,3.0,model__n_neighbors,
+4,0.12126606115305678,0.27757071643346043,,,,KNN,validation curve,time-ordered,50,3.0,model__n_neighbors,
+5,0.04550834288180307,0.24902317029048854,,,,KNN,validation curve,time-ordered,50,3.0,model__n_neighbors,
+1,0.04203058696370937,0.17981906293746383,,,,KNN,validation curve,time-ordered,25,4.0,model__n_neighbors,
+2,0.10598192393907144,0.18105715011517554,,,,KNN,validation curve,time-ordered,25,4.0,model__n_neighbors,
+3,0.20632326214791857,0.2164348243713054,,,,KNN,validation curve,time-ordered,25,4.0,model__n_neighbors,
+4,0.11404899121497009,0.28179599414823986,,,,KNN,validation curve,time-ordered,25,4.0,model__n_neighbors,
+5,0.04486143832736217,0.2613911040153405,,,,KNN,validation curve,time-ordered,25,4.0,model__n_neighbors,
+1,0.04247318425467249,0.2105290776377845,,,,KNN,validation curve,time-ordered,10,5.0,model__n_neighbors,
+2,0.10184774446859858,0.20977448961677964,,,,KNN,validation curve,time-ordered,10,5.0,model__n_neighbors,
+3,0.18369506750309866,0.24795238737650602,,,,KNN,validation curve,time-ordered,10,5.0,model__n_neighbors,
+4,0.09580851455384017,0.31096276874935774,,,,KNN,validation curve,time-ordered,10,5.0,model__n_neighbors,
+5,0.042953139612526524,0.2823708497744897,,,,KNN,validation curve,time-ordered,10,5.0,model__n_neighbors,
+1,0.04216644807636449,0.2679219257636448,,,,KNN,validation curve,time-ordered,5,6.0,model__n_neighbors,
+2,0.09823427633468498,0.2593332423308655,,,,KNN,validation curve,time-ordered,5,6.0,model__n_neighbors,
+3,0.1719150959150001,0.2895342046346774,,,,KNN,validation curve,time-ordered,5,6.0,model__n_neighbors,
+4,0.07881076929363282,0.346237189858528,,,,KNN,validation curve,time-ordered,5,6.0,model__n_neighbors,
+5,0.04130801310867379,0.3252110055332108,,,,KNN,validation curve,time-ordered,5,6.0,model__n_neighbors,
+1,0.039614863675040524,0.6468711278291418,,,,KNN,validation curve,time-ordered,1,7.0,model__n_neighbors,
+2,0.09303978902950255,0.7167012330191648,,,,KNN,validation curve,time-ordered,1,7.0,model__n_neighbors,
+3,0.16010937201254077,0.6790932789749144,,,,KNN,validation curve,time-ordered,1,7.0,model__n_neighbors,
+4,0.0599151730342471,0.5691414267976597,,,,KNN,validation curve,time-ordered,1,7.0,model__n_neighbors,
+5,0.03860332360017275,0.5561676561042644,,,,KNN,validation curve,time-ordered,1,7.0,model__n_neighbors,
+1,0.16810446610335786,0.22624302110133354,,,,Random Forest,validation curve,random,200,0.0,model__min_samples_leaf,
+2,0.1544384911811228,0.23566327521794403,,,,Random Forest,validation curve,random,200,0.0,model__min_samples_leaf,
+3,0.16289134451504308,0.23559555930379844,,,,Random Forest,validation curve,random,200,0.0,model__min_samples_leaf,
+4,0.16514157387857215,0.23764191570853482,,,,Random Forest,validation curve,random,200,0.0,model__min_samples_leaf,
+5,0.17067518693678463,0.23215850115648937,,,,Random Forest,validation curve,random,200,0.0,model__min_samples_leaf,
+1,0.1749226591838115,0.2657196864756448,,,,Random Forest,validation curve,random,100,1.0,model__min_samples_leaf,
+2,0.1618001758376585,0.2703957619343447,,,,Random Forest,validation curve,random,100,1.0,model__min_samples_leaf,
+3,0.16752738993865046,0.27496145788826654,,,,Random Forest,validation curve,random,100,1.0,model__min_samples_leaf,
+4,0.16757195628006843,0.26933795746459277,,,,Random Forest,validation curve,random,100,1.0,model__min_samples_leaf,
+5,0.18055499906237574,0.27106508431638365,,,,Random Forest,validation curve,random,100,1.0,model__min_samples_leaf,
+1,0.182699292424152,0.322928627703949,,,,Random Forest,validation curve,random,50,2.0,model__min_samples_leaf,
+2,0.165740566878279,0.3270943821332033,,,,Random Forest,validation curve,random,50,2.0,model__min_samples_leaf,
+3,0.1727765087859061,0.3320249999240364,,,,Random Forest,validation curve,random,50,2.0,model__min_samples_leaf,
+4,0.17001547982533266,0.3314364618975468,,,,Random Forest,validation curve,random,50,2.0,model__min_samples_leaf,
+5,0.18691155391642558,0.33536307354733713,,,,Random Forest,validation curve,random,50,2.0,model__min_samples_leaf,
+1,0.18849358314887374,0.4655271675854253,,,,Random Forest,validation curve,random,20,3.0,model__min_samples_leaf,
+2,0.17179791604660832,0.4731390612414547,,,,Random Forest,validation curve,random,20,3.0,model__min_samples_leaf,
+3,0.17831160423843612,0.48094558819784117,,,,Random Forest,validation curve,random,20,3.0,model__min_samples_leaf,
+4,0.17359044293894238,0.472536803721122,,,,Random Forest,validation curve,random,20,3.0,model__min_samples_leaf,
+5,0.19607735672599694,0.4855554800216001,,,,Random Forest,validation curve,random,20,3.0,model__min_samples_leaf,
+1,0.1936157048021459,0.6486023374655914,,,,Random Forest,validation curve,random,10,4.0,model__min_samples_leaf,
+2,0.17413029076191547,0.6651221764109164,,,,Random Forest,validation curve,random,10,4.0,model__min_samples_leaf,
+3,0.1818301575002971,0.6698107665108493,,,,Random Forest,validation curve,random,10,4.0,model__min_samples_leaf,
+4,0.17238951949773026,0.6556176133296818,,,,Random Forest,validation curve,random,10,4.0,model__min_samples_leaf,
+5,0.200907799188319,0.682550229787982,,,,Random Forest,validation curve,random,10,4.0,model__min_samples_leaf,
+1,0.19453340158557075,0.8652832236199254,,,,Random Forest,validation curve,random,5,5.0,model__min_samples_leaf,
+2,0.17835430140563913,0.865449392942959,,,,Random Forest,validation curve,random,5,5.0,model__min_samples_leaf,
+3,0.18279048187300687,0.876327183513284,,,,Random Forest,validation curve,random,5,5.0,model__min_samples_leaf,
+4,0.1678200615818466,0.8659230888159073,,,,Random Forest,validation curve,random,5,5.0,model__min_samples_leaf,
+5,0.19788235634953005,0.885716462901864,,,,Random Forest,validation curve,random,5,5.0,model__min_samples_leaf,
+1,0.18982702464540555,0.9864411329617503,,,,Random Forest,validation curve,random,2,6.0,model__min_samples_leaf,
+2,0.1768704570013792,0.9884776640554623,,,,Random Forest,validation curve,random,2,6.0,model__min_samples_leaf,
+3,0.17872908899682569,0.9899860745770449,,,,Random Forest,validation curve,random,2,6.0,model__min_samples_leaf,
+4,0.1640207158886731,0.9900337549496239,,,,Random Forest,validation curve,random,2,6.0,model__min_samples_leaf,
+5,0.19632420126896089,0.9939640780453082,,,,Random Forest,validation curve,random,2,6.0,model__min_samples_leaf,
+1,0.17960404995916857,0.9987492593839724,,,,Random Forest,validation curve,random,1,7.0,model__min_samples_leaf,
+2,0.168696090514905,0.999387295930195,,,,Random Forest,validation curve,random,1,7.0,model__min_samples_leaf,
+3,0.16895578999297522,0.9994712194393349,,,,Random Forest,validation curve,random,1,7.0,model__min_samples_leaf,
+4,0.1572949776637956,0.9997175497012676,,,,Random Forest,validation curve,random,1,7.0,model__min_samples_leaf,
+5,0.18907682305239956,0.9997691686639263,,,,Random Forest,validation curve,random,1,7.0,model__min_samples_leaf,
+1,0.057608111324247285,0.2886220637461686,,,,Random Forest,validation curve,time-ordered,200,0.0,model__min_samples_leaf,
+2,0.13362242838725436,0.21048368520346603,,,,Random Forest,validation curve,time-ordered,200,0.0,model__min_samples_leaf,
+3,0.29091112042514267,0.24074543619985742,,,,Random Forest,validation curve,time-ordered,200,0.0,model__min_samples_leaf,
+4,0.11281507318285258,0.27549317082597596,,,,Random Forest,validation curve,time-ordered,200,0.0,model__min_samples_leaf,
+5,0.04094879520988208,0.2606724337158379,,,,Random Forest,validation curve,time-ordered,200,0.0,model__min_samples_leaf,
+1,0.058417960323598965,0.33220955430958826,,,,Random Forest,validation curve,time-ordered,100,1.0,model__min_samples_leaf,
+2,0.13211729475635065,0.26326314670357115,,,,Random Forest,validation curve,time-ordered,100,1.0,model__min_samples_leaf,
+3,0.2900393393594797,0.29113706367490416,,,,Random Forest,validation curve,time-ordered,100,1.0,model__min_samples_leaf,
+4,0.11735799226757875,0.3038285952434933,,,,Random Forest,validation curve,time-ordered,100,1.0,model__min_samples_leaf,
+5,0.04220659006684932,0.28799138994976275,,,,Random Forest,validation curve,time-ordered,100,1.0,model__min_samples_leaf,
+1,0.05978777256716186,0.4213772034511051,,,,Random Forest,validation curve,time-ordered,50,2.0,model__min_samples_leaf,
+2,0.1356987761253693,0.33108819161655184,,,,Random Forest,validation curve,time-ordered,50,2.0,model__min_samples_leaf,
+3,0.2865081486735357,0.3483481876921781,,,,Random Forest,validation curve,time-ordered,50,2.0,model__min_samples_leaf,
+4,0.1253620589692899,0.3621964345708008,,,,Random Forest,validation curve,time-ordered,50,2.0,model__min_samples_leaf,
+5,0.04561483358188331,0.341572349191555,,,,Random Forest,validation curve,time-ordered,50,2.0,model__min_samples_leaf,
+1,0.06465545190849112,0.5791953331794606,,,,Random Forest,validation curve,time-ordered,20,3.0,model__min_samples_leaf,
+2,0.13527929039937753,0.5260480975041286,,,,Random Forest,validation curve,time-ordered,20,3.0,model__min_samples_leaf,
+3,0.2829174194245484,0.4898308232061839,,,,Random Forest,validation curve,time-ordered,20,3.0,model__min_samples_leaf,
+4,0.12764312920598558,0.4909771477149005,,,,Random Forest,validation curve,time-ordered,20,3.0,model__min_samples_leaf,
+5,0.04969534646621568,0.47536964977229174,,,,Random Forest,validation curve,time-ordered,20,3.0,model__min_samples_leaf,
+1,0.06339582933127391,0.7800664517154906,,,,Random Forest,validation curve,time-ordered,10,4.0,model__min_samples_leaf,
+2,0.13353147373695878,0.7361525327185642,,,,Random Forest,validation curve,time-ordered,10,4.0,model__min_samples_leaf,
+3,0.28081144348439374,0.6745710730347536,,,,Random Forest,validation curve,time-ordered,10,4.0,model__min_samples_leaf,
+4,0.13015300494178458,0.650346653443143,,,,Random Forest,validation curve,time-ordered,10,4.0,model__min_samples_leaf,
+5,0.051334938489602175,0.6434384473626176,,,,Random Forest,validation curve,time-ordered,10,4.0,model__min_samples_leaf,
+1,0.06584626863819107,0.9442720355003758,,,,Random Forest,validation curve,time-ordered,5,5.0,model__min_samples_leaf,
+2,0.13222464466664444,0.9273653990353152,,,,Random Forest,validation curve,time-ordered,5,5.0,model__min_samples_leaf,
+3,0.27549111605023846,0.8821870447910677,,,,Random Forest,validation curve,time-ordered,5,5.0,model__min_samples_leaf,
+4,0.12638754325131482,0.8463006678844947,,,,Random Forest,validation curve,time-ordered,5,5.0,model__min_samples_leaf,
+5,0.052554449284245214,0.8458340261365311,,,,Random Forest,validation curve,time-ordered,5,5.0,model__min_samples_leaf,
+1,0.06780676398864226,0.9999382702190341,,,,Random Forest,validation curve,time-ordered,2,6.0,model__min_samples_leaf,
+2,0.12503763274267715,0.9983188670764346,,,,Random Forest,validation curve,time-ordered,2,6.0,model__min_samples_leaf,
+3,0.26307808923057424,0.9925461987278876,,,,Random Forest,validation curve,time-ordered,2,6.0,model__min_samples_leaf,
+4,0.1244727149528577,0.9910945553090559,,,,Random Forest,validation curve,time-ordered,2,6.0,model__min_samples_leaf,
+5,0.05247419755607169,0.9891747906413035,,,,Random Forest,validation curve,time-ordered,2,6.0,model__min_samples_leaf,
+1,0.05993235275203236,1.0,,,,Random Forest,validation curve,time-ordered,1,7.0,model__min_samples_leaf,
+2,0.11883995653773438,1.0,,,,Random Forest,validation curve,time-ordered,1,7.0,model__min_samples_leaf,
+3,0.2558207056768956,0.999962745598517,,,,Random Forest,validation curve,time-ordered,1,7.0,model__min_samples_leaf,
+4,0.1196547383706272,0.9998303204272759,,,,Random Forest,validation curve,time-ordered,1,7.0,model__min_samples_leaf,
+5,0.05177762569715209,0.9994887790449003,,,,Random Forest,validation curve,time-ordered,1,7.0,model__min_samples_leaf,
+1,0.14730900139303388,0.21265062533270343,,,,Logistic Regression,validation curve,random,10000,0.0,model__alpha,
+2,0.13533389628565484,0.21889280032487546,,,,Logistic Regression,validation curve,random,10000,0.0,model__alpha,
+3,0.1307182714788506,0.222433493751306,,,,Logistic Regression,validation curve,random,10000,0.0,model__alpha,
+4,0.1319885466128292,0.2189755662997287,,,,Logistic Regression,validation curve,random,10000,0.0,model__alpha,
+5,0.1354543728115386,0.2207044104772219,,,,Logistic Regression,validation curve,random,10000,0.0,model__alpha,
+1,0.16548180458352463,0.2186513452492743,,,,Logistic Regression,validation curve,random,1000,1.0,model__alpha,
+2,0.15282042178821062,0.22710213173839694,,,,Logistic Regression,validation curve,random,1000,1.0,model__alpha,
+3,0.14691849355451564,0.23387759518832946,,,,Logistic Regression,validation curve,random,1000,1.0,model__alpha,
+4,0.15069908792769707,0.2286712544345616,,,,Logistic Regression,validation curve,random,1000,1.0,model__alpha,
+5,0.14987238120682767,0.23035811880686943,,,,Logistic Regression,validation curve,random,1000,1.0,model__alpha,
+1,0.17214198066272035,0.21007195941948753,,,,Logistic Regression,validation curve,random,100,2.0,model__alpha,
+2,0.16042819562591998,0.2181380762277616,,,,Logistic Regression,validation curve,random,100,2.0,model__alpha,
+3,0.1515227930407532,0.22530960215896317,,,,Logistic Regression,validation curve,random,100,2.0,model__alpha,
+4,0.1587850766743807,0.2207214952907663,,,,Logistic Regression,validation curve,random,100,2.0,model__alpha,
+5,0.1555807866856561,0.22230927554377905,,,,Logistic Regression,validation curve,random,100,2.0,model__alpha,
+1,0.17204969287889593,0.20787875998932936,,,,Logistic Regression,validation curve,random,10,3.0,model__alpha,
+2,0.1636902729473232,0.2164305521776232,,,,Logistic Regression,validation curve,random,10,3.0,model__alpha,
+3,0.151788175967337,0.22295745815916987,,,,Logistic Regression,validation curve,random,10,3.0,model__alpha,
+4,0.16095453152327802,0.21804211718746722,,,,Logistic Regression,validation curve,random,10,3.0,model__alpha,
+5,0.1585204038623781,0.21993492188352176,,,,Logistic Regression,validation curve,random,10,3.0,model__alpha,
+1,0.17215300462571986,0.20738434984531515,,,,Logistic Regression,validation curve,random,1,4.0,model__alpha,
+2,0.16414562414015313,0.2160012844476219,,,,Logistic Regression,validation curve,random,1,4.0,model__alpha,
+3,0.15160477891946544,0.221848718102665,,,,Logistic Regression,validation curve,random,1,4.0,model__alpha,
+4,0.16123869272423202,0.2171948263524412,,,,Logistic Regression,validation curve,random,1,4.0,model__alpha,
+5,0.15836738062993005,0.21939869183396912,,,,Logistic Regression,validation curve,random,1,4.0,model__alpha,
+1,0.1717864103682586,0.207277651434673,,,,Logistic Regression,validation curve,random,0.1,5.0,model__alpha,
+2,0.1642320761827589,0.21590053443851703,,,,Logistic Regression,validation curve,random,0.1,5.0,model__alpha,
+3,0.1515481054372057,0.2217602369122314,,,,Logistic Regression,validation curve,random,0.1,5.0,model__alpha,
+4,0.1613066102252086,0.21724637396436874,,,,Logistic Regression,validation curve,random,0.1,5.0,model__alpha,
+5,0.15832230587441237,0.219237773426036,,,,Logistic Regression,validation curve,random,0.1,5.0,model__alpha,
+1,0.1717662670948082,0.2072475576428612,,,,Logistic Regression,validation curve,random,0.01,6.0,model__alpha,
+2,0.16422370120935106,0.2158378046561253,,,,Logistic Regression,validation curve,random,0.01,6.0,model__alpha,
+3,0.1515422304855087,0.22174097081753,,,,Logistic Regression,validation curve,random,0.01,6.0,model__alpha,
+4,0.1612681476866425,0.2171359833841303,,,,Logistic Regression,validation curve,random,0.01,6.0,model__alpha,
+5,0.15832617691665674,0.2192119749196661,,,,Logistic Regression,validation curve,random,0.01,6.0,model__alpha,
+1,0.17176529532191606,0.20724424328435143,,,,Logistic Regression,validation curve,random,0.001,7.0,model__alpha,
+2,0.16422560669050387,0.21583335572045878,,,,Logistic Regression,validation curve,random,0.001,7.0,model__alpha,
+3,0.15154160493722474,0.22174102858631292,,,,Logistic Regression,validation curve,random,0.001,7.0,model__alpha,
+4,0.16127010312330325,0.21713166968398162,,,,Logistic Regression,validation curve,random,0.001,7.0,model__alpha,
+5,0.15832382711938253,0.21920930258818522,,,,Logistic Regression,validation curve,random,0.001,7.0,model__alpha,
+1,0.049386965622768675,0.20120682834599687,,,,Logistic Regression,validation curve,time-ordered,10000,0.0,model__alpha,
+2,0.13680058517037855,0.18061799394767075,,,,Logistic Regression,validation curve,time-ordered,10000,0.0,model__alpha,
+3,0.23147709335894884,0.2042776663854797,,,,Logistic Regression,validation curve,time-ordered,10000,0.0,model__alpha,
+4,0.10423568201456662,0.26129416204302114,,,,Logistic Regression,validation curve,time-ordered,10000,0.0,model__alpha,
+5,0.042832432592919065,0.24018197226277965,,,,Logistic Regression,validation curve,time-ordered,10000,0.0,model__alpha,
+1,0.05190324340866462,0.21491552166640185,,,,Logistic Regression,validation curve,time-ordered,1000,1.0,model__alpha,
+2,0.1471281100560383,0.18663639908057877,,,,Logistic Regression,validation curve,time-ordered,1000,1.0,model__alpha,
+3,0.28604277113635307,0.22466324407129645,,,,Logistic Regression,validation curve,time-ordered,1000,1.0,model__alpha,
+4,0.12872535247427921,0.2849102105168934,,,,Logistic Regression,validation curve,time-ordered,1000,1.0,model__alpha,
+5,0.053675616239416774,0.26507645284570047,,,,Logistic Regression,validation curve,time-ordered,1000,1.0,model__alpha,
+1,0.06002283573099938,0.2059477771759881,,,,Logistic Regression,validation curve,time-ordered,100,2.0,model__alpha,
+2,0.17079593791673617,0.18143974706595886,,,,Logistic Regression,validation curve,time-ordered,100,2.0,model__alpha,
+3,0.32290846988955413,0.22256293926973653,,,,Logistic Regression,validation curve,time-ordered,100,2.0,model__alpha,
+4,0.14445042064699412,0.2774140265476403,,,,Logistic Regression,validation curve,time-ordered,100,2.0,model__alpha,
+5,0.06115356738402197,0.2593272166067617,,,,Logistic Regression,validation curve,time-ordered,100,2.0,model__alpha,
+1,0.07336395227662484,0.2096130589118658,,,,Logistic Regression,validation curve,time-ordered,10,3.0,model__alpha,
+2,0.16468144502332244,0.18736966853490442,,,,Logistic Regression,validation curve,time-ordered,10,3.0,model__alpha,
+3,0.31436076519184813,0.22199817933203256,,,,Logistic Regression,validation curve,time-ordered,10,3.0,model__alpha,
+4,0.14759997564549399,0.2735068771519458,,,,Logistic Regression,validation curve,time-ordered,10,3.0,model__alpha,
+5,0.06439753059946045,0.25631657754517173,,,,Logistic Regression,validation curve,time-ordered,10,3.0,model__alpha,
+1,0.07821636738734616,0.20653505717939216,,,,Logistic Regression,validation curve,time-ordered,1,4.0,model__alpha,
+2,0.1591678081260808,0.18127567608269257,,,,Logistic Regression,validation curve,time-ordered,1,4.0,model__alpha,
+3,0.3086548635098016,0.220455074175457,,,,Logistic Regression,validation curve,time-ordered,1,4.0,model__alpha,
+4,0.14879970904886589,0.2730895173206455,,,,Logistic Regression,validation curve,time-ordered,1,4.0,model__alpha,
+5,0.06572744665313102,0.2554621021071397,,,,Logistic Regression,validation curve,time-ordered,1,4.0,model__alpha,
+1,0.0783452726009603,0.2019662517564056,,,,Logistic Regression,validation curve,time-ordered,0.1,5.0,model__alpha,
+2,0.15727627366520547,0.17991309665146038,,,,Logistic Regression,validation curve,time-ordered,0.1,5.0,model__alpha,
+3,0.3070796245098059,0.22059991044975122,,,,Logistic Regression,validation curve,time-ordered,0.1,5.0,model__alpha,
+4,0.14902098547703269,0.27265399709535304,,,,Logistic Regression,validation curve,time-ordered,0.1,5.0,model__alpha,
+5,0.0657668174523874,0.2551568193979912,,,,Logistic Regression,validation curve,time-ordered,0.1,5.0,model__alpha,
+1,0.07818947735294379,0.20066537637634843,,,,Logistic Regression,validation curve,time-ordered,0.01,6.0,model__alpha,
+2,0.15763189041949177,0.1795124849249717,,,,Logistic Regression,validation curve,time-ordered,0.01,6.0,model__alpha,
+3,0.3065957997324907,0.2205041086068553,,,,Logistic Regression,validation curve,time-ordered,0.01,6.0,model__alpha,
+4,0.14904993443263417,0.2726994098868968,,,,Logistic Regression,validation curve,time-ordered,0.01,6.0,model__alpha,
+5,0.06577499873923359,0.25513691179502945,,,,Logistic Regression,validation curve,time-ordered,0.01,6.0,model__alpha,
+1,0.07805337126611,0.200157698518317,,,,Logistic Regression,validation curve,time-ordered,0.001,7.0,model__alpha,
+2,0.1573639042154692,0.17953938452318385,,,,Logistic Regression,validation curve,time-ordered,0.001,7.0,model__alpha,
+3,0.30726909413507414,0.22041320237216092,,,,Logistic Regression,validation curve,time-ordered,0.001,7.0,model__alpha,
+4,0.14904471254396973,0.2726934610290797,,,,Logistic Regression,validation curve,time-ordered,0.001,7.0,model__alpha,
+5,0.06577305308199499,0.2551321009729403,,,,Logistic Regression,validation curve,time-ordered,0.001,7.0,model__alpha,
+1,0.17485425175011512,0.22366138367615354,,,,SVM (linear),validation curve,random,0.001,0.0,model__C,
+2,0.16408766258601587,0.22838987220011872,,,,SVM (linear),validation curve,random,0.001,0.0,model__C,
+3,0.15245707075363257,0.23301354406376312,,,,SVM (linear),validation curve,random,0.001,0.0,model__C,
+4,0.16075240594180673,0.22990305314263695,,,,SVM (linear),validation curve,random,0.001,0.0,model__C,
+5,0.15551348569861773,0.23013394490964156,,,,SVM (linear),validation curve,random,0.001,0.0,model__C,
+1,0.1740542440200045,0.2221261217149229,,,,SVM (linear),validation curve,random,0.01,1.0,model__C,
+2,0.16548361776284556,0.2267976040639611,,,,SVM (linear),validation curve,random,0.01,1.0,model__C,
+3,0.15190065103097422,0.23105378701371246,,,,SVM (linear),validation curve,random,0.01,1.0,model__C,
+4,0.16190711504211347,0.22771296300333155,,,,SVM (linear),validation curve,random,0.01,1.0,model__C,
+5,0.15675317110270598,0.22814921652581943,,,,SVM (linear),validation curve,random,0.01,1.0,model__C,
+1,0.17384062812662238,0.2218091374849338,,,,SVM (linear),validation curve,random,0.1,2.0,model__C,
+2,0.16548082145129672,0.22649142437441766,,,,SVM (linear),validation curve,random,0.1,2.0,model__C,
+3,0.15165603109764553,0.23075652541852804,,,,SVM (linear),validation curve,random,0.1,2.0,model__C,
+4,0.16202562672603976,0.22723047772544128,,,,SVM (linear),validation curve,random,0.1,2.0,model__C,
+5,0.15677556229735357,0.22786374443429191,,,,SVM (linear),validation curve,random,0.1,2.0,model__C,
+1,0.1737885082234521,0.2218959055407502,,,,SVM (linear),validation curve,random,1,3.0,model__C,
+2,0.16546755570666366,0.2265789813842147,,,,SVM (linear),validation curve,random,1,3.0,model__C,
+3,0.15163083518000767,0.230870681769377,,,,SVM (linear),validation curve,random,1,3.0,model__C,
+4,0.16204565791164238,0.22718159813990307,,,,SVM (linear),validation curve,random,1,3.0,model__C,
+5,0.15678322902186892,0.22792991443453808,,,,SVM (linear),validation curve,random,1,3.0,model__C,
+1,0.1737835522365802,0.22190493619738183,,,,SVM (linear),validation curve,random,10,4.0,model__C,
+2,0.16547199079145533,0.22659547212705977,,,,SVM (linear),validation curve,random,10,4.0,model__C,
+3,0.15163192500248218,0.23087470332760973,,,,SVM (linear),validation curve,random,10,4.0,model__C,
+4,0.16205176002246843,0.2271730292396542,,,,SVM (linear),validation curve,random,10,4.0,model__C,
+5,0.15677903169211746,0.22793173774791006,,,,SVM (linear),validation curve,random,10,4.0,model__C,
+1,0.06922789276871678,0.19300481245678847,,,,SVM (linear),validation curve,time-ordered,0.001,0.0,model__C,
+2,0.16367603536706643,0.18727021459594356,,,,SVM (linear),validation curve,time-ordered,0.001,0.0,model__C,
+3,0.3141388106337349,0.2273309517845561,,,,SVM (linear),validation curve,time-ordered,0.001,0.0,model__C,
+4,0.13934468063792224,0.2809414015429763,,,,SVM (linear),validation curve,time-ordered,0.001,0.0,model__C,
+5,0.061687601664352706,0.266411789680261,,,,SVM (linear),validation curve,time-ordered,0.001,0.0,model__C,
+1,0.07330968753438839,0.18858862875961227,,,,SVM (linear),validation curve,time-ordered,0.01,1.0,model__C,
+2,0.1553416055426463,0.1825272350704181,,,,SVM (linear),validation curve,time-ordered,0.01,1.0,model__C,
+3,0.3057421341978621,0.2253755143884885,,,,SVM (linear),validation curve,time-ordered,0.01,1.0,model__C,
+4,0.14082447606452986,0.2781226717510176,,,,SVM (linear),validation curve,time-ordered,0.01,1.0,model__C,
+5,0.06298672894872406,0.2642767424819299,,,,SVM (linear),validation curve,time-ordered,0.01,1.0,model__C,
+1,0.07312246446295846,0.18168061455599954,,,,SVM (linear),validation curve,time-ordered,0.1,2.0,model__C,
+2,0.15359103208120817,0.1800550058947844,,,,SVM (linear),validation curve,time-ordered,0.1,2.0,model__C,
+3,0.3033195680423556,0.22493510290488403,,,,SVM (linear),validation curve,time-ordered,0.1,2.0,model__C,
+4,0.14095476345141056,0.2776943424023686,,,,SVM (linear),validation curve,time-ordered,0.1,2.0,model__C,
+5,0.06318337747231129,0.26388851182160983,,,,SVM (linear),validation curve,time-ordered,0.1,2.0,model__C,
+1,0.07312148346256735,0.18021651746808584,,,,SVM (linear),validation curve,time-ordered,1,3.0,model__C,
+2,0.1533782366658018,0.17985552200552155,,,,SVM (linear),validation curve,time-ordered,1,3.0,model__C,
+3,0.30305373820430587,0.22505049555633078,,,,SVM (linear),validation curve,time-ordered,1,3.0,model__C,
+4,0.14089453911889968,0.2778012078174612,,,,SVM (linear),validation curve,time-ordered,1,3.0,model__C,
+5,0.06319291035249232,0.2639649376948942,,,,SVM (linear),validation curve,time-ordered,1,3.0,model__C,
+1,0.07310704300700784,0.17984413865655824,,,,SVM (linear),validation curve,time-ordered,10,4.0,model__C,
+2,0.15336704429888343,0.1797628700847474,,,,SVM (linear),validation curve,time-ordered,10,4.0,model__C,
+3,0.303021342302938,0.2250550448003029,,,,SVM (linear),validation curve,time-ordered,10,4.0,model__C,
+4,0.14088833309462373,0.2778016757256562,,,,SVM (linear),validation curve,time-ordered,10,4.0,model__C,
+5,0.06319980752177021,0.2639731178002281,,,,SVM (linear),validation curve,time-ordered,10,4.0,model__C,
+1,0.14023235639511253,0.2681053543550124,,,,Logistic Regression,learning curve,random,,,,3087.0
+2,0.12476247715381836,0.26978556261829445,,,,Logistic Regression,learning curve,random,,,,3087.0
+3,0.1250163221284593,0.35861525133402705,,,,Logistic Regression,learning curve,random,,,,3087.0
+4,0.13902738882324397,0.24499150185395363,,,,Logistic Regression,learning curve,random,,,,3087.0
+5,0.12221098470569568,0.19937456695781847,,,,Logistic Regression,learning curve,random,,,,3087.0
+1,0.14811311121016255,0.22032729399713552,,,,Logistic Regression,learning curve,random,,,,6174.0
+2,0.13357130245322302,0.2683004498563653,,,,Logistic Regression,learning curve,random,,,,6174.0
+3,0.1342330340750247,0.2766653487146419,,,,Logistic Regression,learning curve,random,,,,6174.0
+4,0.14578166787383837,0.2841624219694364,,,,Logistic Regression,learning curve,random,,,,6174.0
+5,0.13599690695121572,0.19726448568359845,,,,Logistic Regression,learning curve,random,,,,6174.0
+1,0.15051197574419933,0.23781461872858928,,,,Logistic Regression,learning curve,random,,,,12348.0
+2,0.14155731919207126,0.2056998269722339,,,,Logistic Regression,learning curve,random,,,,12348.0
+3,0.14350673528709879,0.29320973498118463,,,,Logistic Regression,learning curve,random,,,,12348.0
+4,0.15100549193916363,0.2665518022402097,,,,Logistic Regression,learning curve,random,,,,12348.0
+5,0.14221421673886725,0.20214030887200102,,,,Logistic Regression,learning curve,random,,,,12348.0
+1,0.1572733033818981,0.23467464560882156,,,,Logistic Regression,learning curve,random,,,,24696.0
+2,0.15249346695598393,0.23300509268188077,,,,Logistic Regression,learning curve,random,,,,24696.0
+3,0.14632022328058447,0.23512530255917796,,,,Logistic Regression,learning curve,random,,,,24696.0
+4,0.1583017443838931,0.22665178419480467,,,,Logistic Regression,learning curve,random,,,,24696.0
+5,0.14941283388874438,0.23529544634401311,,,,Logistic Regression,learning curve,random,,,,24696.0
+1,0.16595210455983794,0.20563749918343846,,,,Logistic Regression,learning curve,random,,,,37044.0
+2,0.15259055803386845,0.21015760623084648,,,,Logistic Regression,learning curve,random,,,,37044.0
+3,0.14892304112432977,0.22707942664001934,,,,Logistic Regression,learning curve,random,,,,37044.0
+4,0.15679959947354435,0.2412712355754786,,,,Logistic Regression,learning curve,random,,,,37044.0
+5,0.15162466667381963,0.23669489127710608,,,,Logistic Regression,learning curve,random,,,,37044.0
+1,0.1696807757517314,0.20817697181031178,,,,Logistic Regression,learning curve,random,,,,49392.0
+2,0.16115265623186073,0.20663588328506,,,,Logistic Regression,learning curve,random,,,,49392.0
+3,0.15037531999214732,0.22666528877305264,,,,Logistic Regression,learning curve,random,,,,49392.0
+4,0.15744171041622826,0.21990237934850454,,,,Logistic Regression,learning curve,random,,,,49392.0
+5,0.15533309393532033,0.22018601682525193,,,,Logistic Regression,learning curve,random,,,,49392.0
+1,0.1730742923560969,0.2135790906092508,,,,Logistic Regression,learning curve,random,,,,61740.0
+2,0.16333518769966632,0.21148413925245832,,,,Logistic Regression,learning curve,random,,,,61740.0
+3,0.15177981452398964,0.222201616701581,,,,Logistic Regression,learning curve,random,,,,61740.0
+4,0.1612704603171887,0.21577985851277987,,,,Logistic Regression,learning curve,random,,,,61740.0
+5,0.158709226744649,0.2229357310048487,,,,Logistic Regression,learning curve,random,,,,61740.0
+1,0.0967488272450896,0.21012266702816804,,,,KNN,learning curve,random,,,,3087.0
+2,0.08946220897926058,0.13044075620959344,,,,KNN,learning curve,random,,,,3087.0
+3,0.09372767088061704,0.2662693728998976,,,,KNN,learning curve,random,,,,3087.0
+4,0.11590724918508769,0.20061760883349433,,,,KNN,learning curve,random,,,,3087.0
+5,0.08294007304368212,0.16580860853774732,,,,KNN,learning curve,random,,,,3087.0
+1,0.10767391935957607,0.20781148194284,,,,KNN,learning curve,random,,,,6174.0
+2,0.10930083729337228,0.20276953265770273,,,,KNN,learning curve,random,,,,6174.0
+3,0.10052370142537924,0.20766513515588159,,,,KNN,learning curve,random,,,,6174.0
+4,0.11860162268369571,0.21062234554714956,,,,KNN,learning curve,random,,,,6174.0
+5,0.11949389909030765,0.15630539156619683,,,,KNN,learning curve,random,,,,6174.0
+1,0.11907861240762711,0.21297055135291545,,,,KNN,learning curve,random,,,,12348.0
+2,0.10647121785033647,0.18127249409171914,,,,KNN,learning curve,random,,,,12348.0
+3,0.12018591601507699,0.273255746754776,,,,KNN,learning curve,random,,,,12348.0
+4,0.1290350411905316,0.20778321162941402,,,,KNN,learning curve,random,,,,12348.0
+5,0.1317565590745057,0.1737181153818148,,,,KNN,learning curve,random,,,,12348.0
+1,0.13383791253235156,0.2179572477388345,,,,KNN,learning curve,random,,,,24696.0
+2,0.11869125712663202,0.21733165440240662,,,,KNN,learning curve,random,,,,24696.0
+3,0.12708521292675623,0.21537787764461033,,,,KNN,learning curve,random,,,,24696.0
+4,0.12761344377029193,0.21711591555038054,,,,KNN,learning curve,random,,,,24696.0
+5,0.14224592571662698,0.2036365989948679,,,,KNN,learning curve,random,,,,24696.0
+1,0.1384944136808799,0.19695837001277727,,,,KNN,learning curve,random,,,,37044.0
+2,0.12808298777345728,0.19613180514247835,,,,KNN,learning curve,random,,,,37044.0
+3,0.12603154694215965,0.22412217376425334,,,,KNN,learning curve,random,,,,37044.0
+4,0.12936050553787257,0.2532021992636404,,,,KNN,learning curve,random,,,,37044.0
+5,0.13831952278246107,0.21850738460486144,,,,KNN,learning curve,random,,,,37044.0
+1,0.1456945244085155,0.20625872794353717,,,,KNN,learning curve,random,,,,49392.0
+2,0.13810060548145991,0.21032346466676052,,,,KNN,learning curve,random,,,,49392.0
+3,0.13355618941241654,0.23693957400457466,,,,KNN,learning curve,random,,,,49392.0
+4,0.13864426074035682,0.22542062543745106,,,,KNN,learning curve,random,,,,49392.0
+5,0.13629046113934137,0.20980783268314218,,,,KNN,learning curve,random,,,,49392.0
+1,0.15099893746250198,0.2174551804846031,,,,KNN,learning curve,random,,,,61740.0
+2,0.14290096027919813,0.22399828088028728,,,,KNN,learning curve,random,,,,61740.0
+3,0.14702926372818015,0.22616360772346517,,,,KNN,learning curve,random,,,,61740.0
+4,0.1304035431685,0.21658545581117428,,,,KNN,learning curve,random,,,,61740.0
+5,0.1511034180315335,0.2251853136020088,,,,KNN,learning curve,random,,,,61740.0
+1,0.10001882481641379,0.28195345757068624,,,,Decision Tree,learning curve,random,,,,3087.0
+2,0.07936606956101047,0.293445607595188,,,,Decision Tree,learning curve,random,,,,3087.0
+3,0.08771119236203229,0.2914313175688513,,,,Decision Tree,learning curve,random,,,,3087.0
+4,0.083788748091174,0.296722507214677,,,,Decision Tree,learning curve,random,,,,3087.0
+5,0.08182954564320531,0.12611232537475336,,,,Decision Tree,learning curve,random,,,,3087.0
+1,0.0953574891244331,0.2945775088132352,,,,Decision Tree,learning curve,random,,,,6174.0
+2,0.09588184766698837,0.2581039920968923,,,,Decision Tree,learning curve,random,,,,6174.0
+3,0.10467130509574789,0.26734857207124835,,,,Decision Tree,learning curve,random,,,,6174.0
+4,0.09343017913827535,0.25631470871588036,,,,Decision Tree,learning curve,random,,,,6174.0
+5,0.10434399279278977,0.2508465568330412,,,,Decision Tree,learning curve,random,,,,6174.0
+1,0.10749885700095722,0.24597501426131696,,,,Decision Tree,learning curve,random,,,,12348.0
+2,0.10306221643836476,0.27758065571708657,,,,Decision Tree,learning curve,random,,,,12348.0
+3,0.11465006513365548,0.28529444757596883,,,,Decision Tree,learning curve,random,,,,12348.0
+4,0.09799540979691214,0.28322185759801227,,,,Decision Tree,learning curve,random,,,,12348.0
+5,0.11426192595365829,0.26167268434489277,,,,Decision Tree,learning curve,random,,,,12348.0
+1,0.12523224116974738,0.23141443419825306,,,,Decision Tree,learning curve,random,,,,24696.0
+2,0.10980728509468464,0.23867857433022982,,,,Decision Tree,learning curve,random,,,,24696.0
+3,0.125567195041126,0.25794598012068776,,,,Decision Tree,learning curve,random,,,,24696.0
+4,0.11316923319441441,0.24691158750466613,,,,Decision Tree,learning curve,random,,,,24696.0
+5,0.1216927038587491,0.23541938073780053,,,,Decision Tree,learning curve,random,,,,24696.0
+1,0.12189445292657596,0.22003341249415567,,,,Decision Tree,learning curve,random,,,,37044.0
+2,0.12620614881299544,0.22960656286570416,,,,Decision Tree,learning curve,random,,,,37044.0
+3,0.12755721764977104,0.2299301424481547,,,,Decision Tree,learning curve,random,,,,37044.0
+4,0.12526139014988402,0.24307431175612051,,,,Decision Tree,learning curve,random,,,,37044.0
+5,0.1264828170775789,0.2503003077862301,,,,Decision Tree,learning curve,random,,,,37044.0
+1,0.13422576720553422,0.21443534729607971,,,,Decision Tree,learning curve,random,,,,49392.0
+2,0.13012810898100988,0.2243080402866659,,,,Decision Tree,learning curve,random,,,,49392.0
+3,0.1315234584771273,0.2265373424951299,,,,Decision Tree,learning curve,random,,,,49392.0
+4,0.12609004575403693,0.23106737367687818,,,,Decision Tree,learning curve,random,,,,49392.0
+5,0.14194895672025246,0.23093289815460327,,,,Decision Tree,learning curve,random,,,,49392.0
+1,0.1464170592610115,0.22523098882762252,,,,Decision Tree,learning curve,random,,,,61740.0
+2,0.14390615957898648,0.2210562581082846,,,,Decision Tree,learning curve,random,,,,61740.0
+3,0.13849003704065155,0.22655332597956127,,,,Decision Tree,learning curve,random,,,,61740.0
+4,0.13168704545901097,0.22418027378149563,,,,Decision Tree,learning curve,random,,,,61740.0
+5,0.14845716480469456,0.22752262634629286,,,,Decision Tree,learning curve,random,,,,61740.0
+1,0.12913516984354365,0.7173240863393453,,,,Random Forest,learning curve,random,,,,3087.0
+2,0.11248758271666415,0.6869995828781109,,,,Random Forest,learning curve,random,,,,3087.0
+3,0.11988328863483161,0.6917200501029712,,,,Random Forest,learning curve,random,,,,3087.0
+4,0.12071407813698662,0.7258354458726166,,,,Random Forest,learning curve,random,,,,3087.0
+5,0.10226974319669163,0.6401299184782154,,,,Random Forest,learning curve,random,,,,3087.0
+1,0.1351715744371521,0.6576952280252506,,,,Random Forest,learning curve,random,,,,6174.0
+2,0.12355254139259296,0.713055859969335,,,,Random Forest,learning curve,random,,,,6174.0
+3,0.13240621039532857,0.6057784300368428,,,,Random Forest,learning curve,random,,,,6174.0
+4,0.14000851095323105,0.6330046278242898,,,,Random Forest,learning curve,random,,,,6174.0
+5,0.13624465008953696,0.5541038526539173,,,,Random Forest,learning curve,random,,,,6174.0
+1,0.1589834182057546,0.5711624909166093,,,,Random Forest,learning curve,random,,,,12348.0
+2,0.1362289723262327,0.5632745095390933,,,,Random Forest,learning curve,random,,,,12348.0
+3,0.15270985243958266,0.5887682824719956,,,,Random Forest,learning curve,random,,,,12348.0
+4,0.14712960181052606,0.5684869562349881,,,,Random Forest,learning curve,random,,,,12348.0
+5,0.1495277383539663,0.5605010255018348,,,,Random Forest,learning curve,random,,,,12348.0
+1,0.17118816836419223,0.5206202955187492,,,,Random Forest,learning curve,random,,,,24696.0
+2,0.15277456376851942,0.5160571168471498,,,,Random Forest,learning curve,random,,,,24696.0
+3,0.16691203730895668,0.516893828657201,,,,Random Forest,learning curve,random,,,,24696.0
+4,0.1588697050734344,0.5041654763171556,,,,Random Forest,learning curve,random,,,,24696.0
+5,0.16805602688199273,0.5255307613881627,,,,Random Forest,learning curve,random,,,,24696.0
+1,0.1789551540040615,0.4816134654555213,,,,Random Forest,learning curve,random,,,,37044.0
+2,0.1589273192106886,0.47360283132314873,,,,Random Forest,learning curve,random,,,,37044.0
+3,0.16464157753818365,0.5149594628375126,,,,Random Forest,learning curve,random,,,,37044.0
+4,0.1652318341267369,0.5042187562103589,,,,Random Forest,learning curve,random,,,,37044.0
+5,0.17890758057089715,0.529859117619435,,,,Random Forest,learning curve,random,,,,37044.0
+1,0.18174862326029678,0.4689743131597566,,,,Random Forest,learning curve,random,,,,49392.0
+2,0.1688701694869767,0.4740015626425638,,,,Random Forest,learning curve,random,,,,49392.0
+3,0.17538375081003152,0.48783699518676016,,,,Random Forest,learning curve,random,,,,49392.0
+4,0.16993507124147683,0.4930031600911604,,,,Random Forest,learning curve,random,,,,49392.0
+5,0.19043918358830467,0.5134356942418233,,,,Random Forest,learning curve,random,,,,49392.0
+1,0.19339142692515046,0.4715075721741399,,,,Random Forest,learning curve,random,,,,61740.0
+2,0.17440711303583456,0.47992163900212687,,,,Random Forest,learning curve,random,,,,61740.0
+3,0.17693624237280528,0.49048578023331946,,,,Random Forest,learning curve,random,,,,61740.0
+4,0.16885893324944698,0.4726021841026817,,,,Random Forest,learning curve,random,,,,61740.0
+5,0.19775921872540045,0.4910987816395039,,,,Random Forest,learning curve,random,,,,61740.0

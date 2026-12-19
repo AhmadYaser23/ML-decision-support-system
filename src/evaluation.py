@@ -7,7 +7,8 @@ to be split. Because the folds are shared, two settings can also be compared
 fold by fold (a paired comparison), which is less noisy than comparing means.
 """
 import pandas as pd
-from sklearn.model_selection import StratifiedKFold, TimeSeriesSplit, cross_validate
+from sklearn.model_selection import (StratifiedKFold, TimeSeriesSplit, cross_validate, learning_curve,
+                                     validation_curve)
 
 from src.config import CV_FOLDS, RANDOM_STATE
 
@@ -60,3 +61,39 @@ def summarize(scores: pd.DataFrame, by: list[str]) -> pd.DataFrame:
     summary = scores.groupby(by, sort=False)[metrics].agg(["mean", "std"])
     summary.columns = [f"{metric} {stat}" for metric, stat in summary.columns]
     return summary
+
+
+def validation_curve_scores(estimator, X, y, param_name: str, values: list, *, cv=None,
+                            n_jobs: int | None = None) -> pd.DataFrame:
+    """Training and validation PR-AUC for each value of one setting (Step 8).
+
+    For every value, the pipeline is refitted on each training fold and scored
+    on that same training fold and on its validation fold. A large gap between
+    the two means overfitting; two low scores close together mean underfitting.
+    param_name uses the pipeline's step names, e.g. "model__max_depth".
+    Returns one row per value and fold: value, fold, train_pr_auc, val_pr_auc.
+    """
+    train, val = validation_curve(estimator, X, y, param_name=param_name, param_range=values,
+                                  cv=cv or make_cv(), scoring=SCORING["pr_auc"], n_jobs=n_jobs)
+    n_folds = train.shape[1]
+    # object dtype keeps values such as None (no depth limit) as given
+    return pd.DataFrame({"value": pd.Series([v for v in values for _ in range(n_folds)], dtype=object),
+                         "fold": list(range(1, n_folds + 1)) * len(values),
+                         "train_pr_auc": train.ravel(), "val_pr_auc": val.ravel()})
+
+
+def learning_curve_scores(estimator, X, y, train_sizes: list[float], *, cv=None,
+                          n_jobs: int | None = None) -> pd.DataFrame:
+    """Training and validation PR-AUC as the training fold grows (Step 8).
+
+    Each training fold is shuffled (seed 42) and cut to the given fractions;
+    the validation fold stays the same. Returns one row per size and fold:
+    train_rows, fold, train_pr_auc, val_pr_auc.
+    """
+    rows, train, val = learning_curve(estimator, X, y, train_sizes=train_sizes, cv=cv or make_cv(),
+                                      scoring=SCORING["pr_auc"], shuffle=True,
+                                      random_state=RANDOM_STATE, n_jobs=n_jobs)
+    n_folds = train.shape[1]
+    return pd.DataFrame({"train_rows": [n for n in rows for _ in range(n_folds)],
+                         "fold": list(range(1, n_folds + 1)) * len(rows),
+                         "train_pr_auc": train.ravel(), "val_pr_auc": val.ravel()})

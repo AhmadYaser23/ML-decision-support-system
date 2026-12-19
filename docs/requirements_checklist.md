@@ -40,7 +40,7 @@ Status: **Done**, **Step N** (planned), or **Partly** (started, finished in a la
 |---|---|---|---|
 | 1 | Raw vs scaled features for distance-based models (KNN, SVM), explaining the difference | `notebooks/05_model_comparison.ipynb` §3: share of the squared distance per column, raw vs scaled vs log + scaled for KNN and the SVM; experiment log E30 | Done |
 | 2 | All features vs a selected subset or PCA, with method and performance change | `notebooks/03_feature_selection.ipynb`: feature-group ablation, `purchase_month` under time-ordered validation, ANOVA / mutual information / L1 / RFE / PCA for 4 models, number-of-columns curve; experiment log E14–E22 | Done |
-| 3 | Tune hyperparameters with cross-validation; show under- and overfitting (training vs validation) | Validation and learning curves | Step 8–9 |
+| 3 | Tune hyperparameters with cross-validation; show under- and overfitting (training vs validation) | `notebooks/06_fit_curves.ipynb`: training vs validation for six models, validation curves (random and time-ordered), learning curves; experiment log E33–E38. Tuning in Step 9 | Partly (curves done; tuning Step 9) |
 | 4 | Precision, recall, F1, ROC-AUC, confusion matrices; threshold from validation data and the cost of errors | Out-of-fold predictions, cost matrix | Step 10 |
 | 5 | Robustness to missing values, noise and distribution change on copies of evaluation data; failure cases | Perturbed copies; time-based split | Step 11 |
 
@@ -75,7 +75,7 @@ Status: **Done**, **Step N** (planned), or **Partly** (started, finished in a la
 | 5 | Feature selection: all features vs selected subset vs PCA (experiment 2) (done) |
 | 6 | Gini decision tree from scratch, verified against scikit-learn (done) |
 | 7 | Baseline + 6 classifiers with cross-validation (random and time-ordered); raw vs scaled (experiment 1) (done) |
-| 8 | Under- and overfitting: validation and learning curves |
+| 8 | Under- and overfitting: validation and learning curves (done) |
 | 9 | Hyperparameter tuning (experiment 3) |
 | 10 | Final evaluation: metrics, confusion matrices, cost-based threshold, calibration, error analysis (experiment 4) |
 | 11 | Robustness: missing values, noise, distribution change, time-based split (experiment 5) |
