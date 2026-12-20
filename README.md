@@ -50,14 +50,18 @@ ml-decision-support-system/
 │   ├── problem_statement.md   decision, user, target, error costs, metrics, leakage rules
 │   ├── data_dictionary.md     every feature: meaning, source, missing values, preprocessing
 │   ├── experiment_log.md      every experiment, including unsuccessful ones
+│   ├── technical_report.pdf   the technical report (source and build scripts in report_source/)
 │   ├── results/               fold-by-fold scores of every experiment (CSV)
 │   └── figures/               plots used in the technical report
 ├── docs/
 │   ├── project_brief.pdf      the course project brief
-│   └── requirements_checklist.md   each brief requirement and where it is met
-├── tests/               tests for the data, features, pipeline, selection, evaluation, models, tuning, decisions, model saving, robustness helpers, app inputs and explanations, the app, and the from-scratch tree
+│   ├── requirements_checklist.md   each brief requirement and where it is met
+│   ├── contribution_statement.md   who did what, and the use of AI tools
+│   └── defense_guide.md       what-if experiments, tracing a prediction by hand, likely questions
+├── tests/               tests for the data, features, pipeline, selection, evaluation, models, tuning, decisions, model saving, robustness helpers, app inputs and explanations, the app, the what-if helper and the from-scratch tree
 ├── check_env.py         checks the environment is set up correctly
 ├── check_data.py        checks the dataset is in place and shows the late rate
+├── what_if.py           quick what-if experiments for the defense (K, tree depth, removing features, threshold, scaling, tracing)
 └── requirements.txt     pinned library versions
 ```
 
@@ -121,6 +125,16 @@ The cost ratio in the sidebar sets the threshold (5×: 20%, 7×: 14%, 10×: 10%)
 
 ```bash
 python -m src.order_inputs
+```
+
+## Report and defense
+
+- Technical report: [`reports/technical_report.pdf`](reports/technical_report.pdf)
+- Contribution statement: [`docs/contribution_statement.md`](docs/contribution_statement.md)
+- Defense guide: [`docs/defense_guide.md`](docs/defense_guide.md). For example, to see how the tree depth changes training and validation scores (needs the dataset):
+
+```bash
+python what_if.py tree --depth 2 8 none
 ```
 
 ## Tests

@@ -52,19 +52,19 @@ Status: **Done**, **Step N** (planned), or **Partly** (started, finished in a la
 | Data dictionary | `reports/data_dictionary.md` | Done |
 | Preprocessing pipeline | `src/preprocessing.py` | Done |
 | Reproducible code, dependencies, fixed seeds | `requirements.txt`, `src/config.py` | Done |
-| Technical report (6–10 pages) | `reports/` | Step 13 |
+| Technical report (6–10 pages) | `reports/technical_report.pdf` (cover + 9 pages): problem, data, methods, experiment tables, plots, error analysis, model selection, robustness, app, limitations | Done |
 | Working application | `app/app.py` (`streamlit run app/app.py`), tested in `tests/test_app.py` | Done |
-| Experiment log, including unsuccessful trials | `reports/experiment_log.md` | Ongoing |
-| Git history | This repository (feature branches, merge commits) | Ongoing |
-| Individual contribution statement | `reports/contribution_statement.md` | Step 13 |
-| AI-assistance disclosure | README, report | Done (README); Step 13 (report) |
+| Experiment log, including unsuccessful trials | `reports/experiment_log.md` (E01–E59) | Done |
+| Git history | This repository (feature branches, merge commits) | Done |
+| Individual contribution statement | `docs/contribution_statement.md`, and §12 of the report | Done |
+| AI-assistance disclosure | README, report §12, contribution statement | Done |
 
 ## 5. Individual practical defense
 
 | What may be asked | Preparation | Status |
 |---|---|---|
-| Predict, change and run: K, tree depth, feature removal, threshold | Settings in one place; a script that re-runs one model with a changed setting | Step 13 |
-| Manually trace a prediction on a small sample | Hand-worked 10-order example and `explain()` path with a manual check of the leaf (`notebooks/04_scratch_decision_tree.ipynb` §1, §4) | Done |
+| Predict, change and run: K, tree depth, feature removal, threshold | `what_if.py` re-runs cross-validation with one change (K, depth, removed inputs, threshold, scaling); `docs/defense_guide.md` gives the expected results and where each setting lives in the code | Done |
+| Manually trace a prediction on a small sample | Hand-worked 10-order example and `explain()` path with a manual check of the leaf (`notebooks/04_scratch_decision_tree.ipynb` §1, §4); `python what_if.py trace` and a worked Gini and logistic regression calculation in `docs/defense_guide.md` §3 | Done |
 
 ## Plan (updated after reading the brief)
 
@@ -80,4 +80,4 @@ Status: **Done**, **Step N** (planned), or **Partly** (started, finished in a la
 | 10 | Final evaluation: metrics, confusion matrices, cost-based threshold, calibration, error analysis (experiment 4) (done) |
 | 11 | Robustness: missing values, noise, distribution change, time-based split (experiment 5) (done) |
 | 12 | Streamlit app (done) |
-| 13 | Report, contribution statement, defense preparation |
+| 13 | Report, contribution statement, defense preparation (done) |
