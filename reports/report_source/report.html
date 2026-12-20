@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Predicting Late Deliveries at Checkout: Technical Report</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="abstract">
+<p><b>Summary.</b> We built a system that estimates, at the moment an order is placed, how likely it is to arrive after the delivery date promised to the customer. It uses 96,470 real orders from the Olist marketplace in Brazil (2016–2018), of which 6.8% arrived late. Six classifiers and a baseline were compared with cross-validation on the training set, including a Gini decision tree we wrote from scratch in NumPy. The final model is a logistic regression. On the untouched test set it reaches a PR-AUC of 0.165 (2.4 times a random ranking) and a ROC-AUC of 0.731. The riskiest 10% of orders contain 30% of the late ones. A random forest ranked the test orders better, but it lost to logistic regression in every one of five later time periods, which is closer to how the system would really be used. At our assumed cost of errors the model saves only about 2.5% compared with doing nothing, so its real value is ranking orders for a limited contact budget. A Streamlit app puts the model in the hands of the operations team.</p>
+</div>
+
+<h1>1. Problem and decision</h1>
+<p>Olist connects small Brazilian sellers to large online marketplaces. When a customer checks out, the store shows an estimated delivery date. If the parcel arrives after that date, the customer is disappointed and late orders get much worse reviews. The problem is that the store only finds out an order is late when it is already too late to do anything.</p>
+<p>Our system answers one question for every new order: <i>how likely is this order to arrive late?</i> The intended user is the customer-operations team, who review new orders every day. For a risky order they can warn the customer, give a more realistic date, or push the seller to ship faster. The system only supports their decision; it does not act on its own.</p>
+<p><b>Cost of errors.</b> A missed late order (false negative) costs more than a false alarm (false positive). We had no real cost data, so we assumed that contacting a customer costs 1 unit and a late order nobody saw coming costs 5 units (bad review, support ticket, maybe a lost customer). The total cost is <code>1 × flagged + 5 × missed late orders</code>. For calibrated probabilities this means flagging when the chance is above 1/5 = 0.2. Because the 5:1 ratio is a guess, we also report results for 2:1 to 10:1, and the app lets the user choose.</p>
+<p><b>Metrics.</b> With only 6.8% late orders, accuracy is meaningless: predicting "on time" for everything gives 93.2%. Our main metric is PR-AUC (average precision), which ignores the threshold and focuses on the rare class; a random ranking scores about 0.068. We also report ROC-AUC, precision, recall, F1, confusion matrices and the expected cost.</p>
+
+<h1>2. Data</h1>
+<p>We used the <i>Brazilian E-Commerce Public Dataset by Olist</i> from Kaggle (CC BY-NC-SA 4.0): 99,441 orders in nine linked tables (orders, items, products, sellers, customers, payments, reviews, geolocation and category names). We kept the 96,470 orders that were delivered and have a delivery date, since "late" is undefined for cancelled orders.</p>
+<p><b>Defining the target was the first surprise.</b> The promised date is stored as midnight, while the delivery has a time. Comparing raw timestamps labels 7,826 orders late (8.1%, the figure many online analyses report), but 1,292 of these arrived <i>on</i> the promised day. Comparing calendar days gives 6,534 late orders (6.8%), and that is our target <code>is_late</code>.</p>
+<p>From the tables we built one row per order with 22 inputs, all known at checkout (Table 1). The full list with types, ranges and missing values is in <code>reports/data_dictionary.md</code>.</p>
+
+<table>
+<thead><tr><th>Group</th><th>Inputs</th></tr></thead>
+<tbody>
+<tr><td>Delivery promise</td><td>promised days (purchase to promised date), days the seller has to ship</td></tr>
+<tr><td>Geography</td><td>customer state, seller state, same state, distance between seller and customer (from zip-code centres)</td></tr>
+<tr><td>Seller history</td><td>seller's past late rate and number of orders, learned inside the pipeline from training folds only</td></tr>
+<tr><td>Order size and value</td><td>items, products, sellers, price, shipping cost, shipping ÷ price, weight, volume</td></tr>
+<tr><td>Product</td><td>category of the main item, number of photos, description length</td></tr>
+<tr><td>Payment and time</td><td>payment type, instalments, weekday and hour of purchase</td></tr>
+</tbody>
+</table>
+<p class="caption"><b>Table 1.</b> The 22 model inputs. After preprocessing the model sees 80 columns.</p>
+
+<p><b>What the exploration showed.</b> Missing values are rare: 1.4% of orders lack the product's photo count and description length, 0.5% the distance, and a handful of weights and payment types are zero or undefined, which we treated as missing. Amounts are very skewed (prices up to R$13,440, weights up to 154 kg), so we log-transformed them instead of removing outliers; 12 shipping deadlines over 60 days were clipped. No single input predicts lateness well: the best, distance, has a ROC-AUC of only 0.58 on its own. Promised days behaves non-linearly (10% late for promises of 10 days or less, 2.3% above 40 days). The late rate also swings from about 1% to 19% between months, with peaks in November 2017 (Black Friday) and February–March 2018. We expected a third peak after the May 2018 truckers' strike, but there was none (6.6% late), so that idea was dropped.</p>
+
+<h1>3. Preprocessing and leakage prevention</h1>
+<p>We split the data <b>before</b> exploring it: 80% training (77,176 orders) and 20% test (19,294), stratified so both have a 6.77% late rate, with seed 42. The split is saved in <code>data/processed/split.csv</code>. The function that loads the test set refuses to run unless it is called with <code>final=True</code>, and we called it once, in the final evaluation.</p>
+<p>All preprocessing sits inside one scikit-learn <code>Pipeline</code> (preprocessor → optional feature selector → model), so it is refitted on the training part of every cross-validation fold. Numbers are median-imputed, the skewed ones log-transformed, and everything standardised (trees skip scaling). Categories are one-hot encoded, with values rarer than 0.5% grouped into an "infrequent" column. The seller's late rate comes from a <code>TargetEncoder</code>, which also cross-fits inside the training data so that an order's own label never enters its own feature.</p>
+<p>We tested both main leakage risks on purpose (Table 2). Computing the seller's late rate on all training orders before cross-validation raised ROC-AUC by 0.12 for free. Adding the carrier pickup date, which is only known after checkout, nearly doubled PR-AUC. Both are excluded. We also dropped the purchase month: it added 0.074 PR-AUC to the random forest under random folds but nothing under time-ordered folds, because random folds put orders from the same week on both sides.</p>
+
+<table>
+<thead><tr><th>Check (Logistic Regression, 5-fold CV)</th><th class="n">Honest</th><th class="n">Leaky</th></tr></thead>
+<tbody>
+<tr><td>Seller late rate alone: encoder inside the pipeline vs computed before CV (PR-AUC / ROC-AUC)</td><td class="n">0.102 / 0.601</td><td class="n">0.187 / 0.720</td></tr>
+<tr><td>All checkout inputs vs adding "days until carrier pickup" (PR-AUC)</td><td class="n">0.175</td><td class="n">0.318</td></tr>
+</tbody>
+</table>
+<p class="caption"><b>Table 2.</b> Leakage experiments. The leaky versions look much better and would collapse in real use.</p>
+
+<h1>4. Models and the from-scratch tree</h1>
+<p>We compared a dummy baseline (always predicts the training late rate) with the six classifiers in the brief: KNN, Gaussian Naive Bayes, a decision tree, a random forest, logistic regression and an SVM (RBF kernel, and later a linear SVM). The kernel SVM learns from a stratified sample of 20,000 orders per fold because its training time grows with the square of the data size; it is still scored on every validation order.</p>
+<p><b>Gini decision tree from scratch.</b> <code>src/scratch/decision_tree.py</code> implements the tree in NumPy: at each node it tries every column and every midpoint between neighbouring values, and keeps the split that minimises <i>n<sub>L</sub>·Gini(left) + n<sub>R</sub>·Gini(right)</i>, where Gini = 1 − Σ p<sub>k</sub><sup>2</sup>. It stops at the maximum depth, a pure node, or when a split would leave fewer than <code>min_samples_leaf</code> orders on one side. A leaf's score is its share of late training orders.</p>
+<p>Our first check compared it node by node with scikit-learn and failed beyond depth 6 (for example 367 vs 365 nodes). Every difference came from an exact tie: two splits with the same Gini, where scikit-learn picks a column in random order and we pick the first. We replaced strict equality with a tie-aware comparison. On real data it found <b>0 mismatches</b> at every depth from 2 to fully grown, and inside the full pipeline the two trees score the same (PR-AUC 0.138 vs 0.137, ROC-AUC 0.676 for both). Ours is 6–9 times slower, which is expected for pure NumPy.</p>
+
+<h1>5. Experiments</h1>
+<p>All experiments use 5-fold cross-validation on the training set. Because the late rate moves over time, we report two schemes: <b>random stratified folds</b>, and <b>time-ordered folds</b> (<code>TimeSeriesSplit</code>, always training on earlier orders and validating on later ones). The second is closer to real use, so we used it to tune and choose the final model. Every trial, including the ones that failed, is in <code>reports/experiment_log.md</code> (entries E01–E59).</p>
+
+<h2>5.1 Raw vs scaled features (experiment 1)</h2>
+<p>KNN and the RBF SVM measure distances, so a column with large numbers dominates. With raw features, package volume alone made up 97.5% of the squared distance between orders, and both models fell to a PR-AUC of 0.087, barely above random. Standardising fixed this (Table 3), and both were better in all five folds. Adding a log transform before scaling made no clear difference for these two models. The same check found a bug: the seller late rate was the only column we forgot to scale (0.02% of the distance), so KNN was ignoring it. Fixing it raised KNN from 0.116 to 0.125.</p>
+
+<table>
+<thead><tr><th>Features (all columns, random folds)</th><th class="n">KNN (k = 50)</th><th class="n">SVM (RBF)</th></tr></thead>
+<tbody>
+<tr><td>Raw</td><td class="n">0.087</td><td class="n">0.087</td></tr>
+<tr><td>Standardised</td><td class="n">0.128</td><td class="n">0.141</td></tr>
+<tr><td>Log + standardised</td><td class="n">0.125</td><td class="n">0.142</td></tr>
+</tbody>
+</table>
+<p class="caption"><b>Table 3.</b> Validation PR-AUC with and without scaling.</p>
+
+<h2>5.2 All features vs a selected subset (experiment 2)</h2>
+<p>We compared all 80 columns with 20 chosen by ANOVA F-test, mutual information, L1-regularised logistic regression and recursive feature elimination (RFE), and with PCA keeping 95% of the variance (30 components), all fitted inside the pipeline. Logistic regression (0.162) and the random forest (0.181) were best with all columns; every method made them worse in 5 of 5 folds. KNN improved from 0.125 to 0.143 with ANOVA, and Naive Bayes from 0.106 to 0.132 with PCA or L1. RFE kept 18 rare 0/1 columns and dropped the seller late rate, so it was the worst subset, and mutual information was slow without being best anywhere. Removing whole groups showed that geography and the delivery promise matter most (up to −0.052 PR-AUC), while payment and product details add almost nothing.</p>
+
+<h2>5.3 Tuning, underfitting and overfitting (experiment 3)</h2>
+<p>Validation curves (Figure 1) show both failure modes clearly. A depth-1 tree underfits (training and validation both low); with no depth limit the training score triples (0.315) while validation falls from 0.138 to 0.118. KNN with k = 1 memorises the training data (training 0.565, validation 0.078), and validation keeps improving up to several hundred neighbours, so our first choice of k = 50 was overfitting. For logistic regression the regularisation strength hardly matters until it is very strong, where it underfits.</p>
+
+<figure class="w85">
+<img src="../figures/18_validation_curves.png" alt="Validation curves">
+<p class="caption"><b>Figure 1.</b> Training vs validation PR-AUC as one setting changes. The gap grows as the model gets more flexible.</p>
+</figure>
+
+<p>We then ran a grid search of 147 settings over seven models, scored on time-ordered folds. A new setting replaced the old one only if it beat it by more than one standard error of the fold-by-fold difference (Table 4). The RBF SVM gained most (+0.025, from C = 1 and gamma = 0.003). Logistic regression, the linear SVM and Naive Bayes gained less than the rule required, so they kept their simpler settings. Tuning also shrank the random forest's training–validation gap from 0.294 to 0.184.</p>
+
+<table>
+<thead><tr><th>Model</th><th class="n">Before</th><th class="n">Tuned</th><th>Adopted</th><th>Main settings</th></tr></thead>
+<tbody>
+<tr><td>Logistic Regression</td><td class="n">0.152</td><td class="n">0.153</td><td>no</td><td>default regularisation</td></tr>
+<tr><td>SVM (RBF)</td><td class="n">0.126</td><td class="n">0.150</td><td>yes</td><td>C = 1, gamma = 0.003, balanced</td></tr>
+<tr><td>SVM (linear)</td><td class="n">0.147</td><td class="n">0.150</td><td>no</td><td>C = 0.1, balanced</td></tr>
+<tr><td>Random Forest</td><td class="n">0.132</td><td class="n">0.136</td><td>yes</td><td>50 orders per leaf, 20% of columns, balanced</td></tr>
+<tr><td>KNN</td><td class="n">0.108</td><td class="n">0.120</td><td>yes</td><td>1,000 neighbours weighted by distance, 20 columns</td></tr>
+<tr><td>Decision Tree</td><td class="n">0.109</td><td class="n">0.116</td><td>yes</td><td>depth 10, 200 orders per leaf, balanced</td></tr>
+<tr><td>Naive Bayes</td><td class="n">0.109</td><td class="n">0.109</td><td>no</td><td>PCA, 95% of the variance</td></tr>
+</tbody>
+</table>
+<p class="caption"><b>Table 4.</b> Validation PR-AUC on later orders (time-ordered folds) before and after the grid search.</p>
+
+<h2>5.4 Model comparison and choice</h2>
+<p>Every classifier clearly beats the baseline (Table 5). Under random folds the random forest looks best (0.182). Under time-ordered folds it drops by 0.050 and logistic regression comes first (0.152), losing only 0.010. KNN and the trees drop the most. Our reading is that the more flexible models learn details of particular weeks that do not carry over to later orders. We chose <b>logistic regression</b> as the final model: it was best on later orders in 5 of 5 folds against every model except the tuned RBF SVM (3 of 5, nearly tied), it trains in under a second, its scores are real probabilities, and each estimate can be explained input by input.</p>
+
+<table>
+<thead><tr><th>Model (before tuning)</th><th class="n">PR-AUC random</th><th class="n">PR-AUC later orders</th><th class="n">ROC-AUC random</th><th class="n">ROC-AUC later orders</th><th class="n">Fit time (s)</th></tr></thead>
+<tbody>
+<tr><td>Baseline (late rate)</td><td class="n">0.068</td><td class="n">0.074</td><td class="n">0.500</td><td class="n">0.500</td><td class="n">0.0</td></tr>
+<tr class="pick"><td>Logistic Regression</td><td class="n">0.162</td><td class="n">0.152</td><td class="n">0.722</td><td class="n">0.697</td><td class="n">0.6</td></tr>
+<tr><td>Random Forest</td><td class="n">0.182</td><td class="n">0.132</td><td class="n">0.727</td><td class="n">0.634</td><td class="n">18.2</td></tr>
+<tr><td>SVM (RBF)</td><td class="n">0.142</td><td class="n">0.126</td><td class="n">0.689</td><td class="n">0.635</td><td class="n">23.5</td></tr>
+<tr><td>KNN</td><td class="n">0.143</td><td class="n">0.108</td><td class="n">0.689</td><td class="n">0.599</td><td class="n">0.4</td></tr>
+<tr><td>Decision Tree (scikit-learn)</td><td class="n">0.137</td><td class="n">0.109</td><td class="n">0.676</td><td class="n">0.586</td><td class="n">0.8</td></tr>
+<tr><td>Decision Tree (ours)</td><td class="n">0.138</td><td class="n">0.109</td><td class="n">0.676</td><td class="n">0.585</td><td class="n">3.3</td></tr>
+<tr><td>Naive Bayes</td><td class="n">0.132</td><td class="n">0.109</td><td class="n">0.668</td><td class="n">0.616</td><td class="n">0.3</td></tr>
+</tbody>
+</table>
+<p class="caption"><b>Table 5.</b> Cross-validation results (mean of 5 folds, training set). Fit time is per fold under random folds.</p>
+
+<h2>5.5 Threshold and decision metrics (experiment 4)</h2>
+<p>Our plan was to pick the threshold on time-ordered out-of-fold predictions. That plan failed: on later orders no threshold up to 0.8 beat flagging nothing, because the late rate jumps between periods (3.8% → 15.1% → 3.8%) and the scores do not follow. Before opening the test set, we switched to random out-of-fold predictions. There the lowest cost is at <b>0.2</b> (0.195 pooled, 0.155–0.215 by fold), exactly what theory gives for calibrated scores at 5:1. Table 6 shows how the threshold trades precision for recall, and why the default 0.5 is useless here.</p>
+
+<table>
+<thead><tr><th class="n">Threshold</th><th class="n">Flagged</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">F1</th><th class="n">Cost per order</th><th class="n">Saved vs flag nothing</th></tr></thead>
+<tbody>
+<tr><td class="n">0.1</td><td class="n">18.8%</td><td class="n">0.158</td><td class="n">0.440</td><td class="n">0.233</td><td class="n">0.378</td><td class="n">−11.7%</td></tr>
+<tr class="pick"><td class="n">0.2</td><td class="n">3.5%</td><td class="n">0.243</td><td class="n">0.127</td><td class="n">0.167</td><td class="n">0.331</td><td class="n">2.2%</td></tr>
+<tr><td class="n">0.3</td><td class="n">0.6%</td><td class="n">0.248</td><td class="n">0.021</td><td class="n">0.039</td><td class="n">0.337</td><td class="n">0.4%</td></tr>
+<tr><td class="n">0.5</td><td class="n">0.1%</td><td class="n">0.282</td><td class="n">0.004</td><td class="n">0.008</td><td class="n">0.338</td><td class="n">0.1%</td></tr>
+</tbody>
+</table>
+<p class="caption"><b>Table 6.</b> Logistic regression, out-of-fold predictions on the training set (random folds), cost ratio 5:1. Flagging nothing costs 0.339 per order.</p>
+
+<figure class="w60">
+<img src="../figures/22_threshold_cost.png" alt="Cost by threshold">
+<p class="caption"><b>Figure 2.</b> Expected cost by threshold. On random folds the minimum is near 0.2; on later orders no threshold beats flagging nothing.</p>
+</figure>
+
+<p>The saving depends heavily on the cost ratio. At 2:1 and 3:1 flagging never pays. At 7:1 the best threshold is 0.14 (saves 8%, recall 0.29), and at 10:1 it is 0.105 (saves 16%, recall 0.42). The out-of-fold scores are well calibrated for the training period (every bin within 0.01 of its late rate, Brier score 0.060 against 0.063 for a constant), so we did not recalibrate. On later orders they are not calibrated, and no recalibration could foresee next month's late rate.</p>
+
+<h1>6. Final evaluation on the test set</h1>
+<p>We refitted logistic regression on all 77,176 training orders and scored the 19,294 test orders once. The results (Table 7) match random-fold cross-validation, as expected for a random sample of the same two years. For future orders, the time-ordered estimate (PR-AUC 0.152) is the more honest number. At 0.2 the model flags 676 orders; a quarter of them are late, and they include 13% of all late orders (Figure 3). The saving over flagging nothing is 2.5%, but its 95% interval still includes zero, so on this sample it is not certain.</p>
+
+<table>
+<thead><tr><th>Test set (1,307 late of 19,294)</th><th class="n">PR-AUC</th><th class="n">ROC-AUC</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">F1</th><th class="n">Accuracy</th><th class="n">Cost / order</th></tr></thead>
+<tbody>
+<tr><td>Flag no order (baseline)</td><td class="n">0.068</td><td class="n">0.500</td><td class="n">–</td><td class="n">0.000</td><td class="n">0.000</td><td class="n">0.932</td><td class="n">0.339</td></tr>
+<tr><td>Logistic Regression, threshold 0.5</td><td class="n" rowspan="2">0.165</td><td class="n" rowspan="2">0.731</td><td class="n">0.294</td><td class="n">0.004</td><td class="n">0.008</td><td class="n">0.932</td><td class="n">0.338</td></tr>
+<tr class="pick"><td>Logistic Regression, threshold 0.2</td><td class="n">0.249</td><td class="n">0.129</td><td class="n">0.169</td><td class="n">0.915</td><td class="n">0.330</td></tr>
+</tbody>
+</table>
+<p class="caption"><b>Table 7.</b> Test results. 95% bootstrap intervals: PR-AUC 0.153–0.183, ROC-AUC 0.717–0.745, precision 0.215–0.281, recall 0.110–0.146. Balanced accuracy at 0.2 is 0.550.</p>
+
+<figure class="w60">
+<img src="../figures/24_confusion_matrices.png" alt="Confusion matrices">
+<p class="caption"><b>Figure 3.</b> Confusion matrices on the test set. At 0.2: 168 late orders caught, 508 false alarms, 1,139 late orders missed. At 0.5 only 5 are caught.</p>
+</figure>
+
+<p>Note how accuracy misleads: flagging nothing (0.932) beats our model at 0.2 (0.915). For a fixed contact budget the ranking is what helps: the riskiest 10% of orders hold 30% of the late ones (3 times random), and the riskiest 20% hold 48%.</p>
+<p>The two reference models told a different story. The tuned RBF SVM ranked the test set as well as logistic regression, but the <b>random forest did better</b> (PR-AUC 0.193; paired bootstrap difference +0.015 to +0.040). We did not switch, because we had chosen the model for later orders, which a random test set does not measure. Instead we compared the two on later orders in the robustness experiments (Section 8), where logistic regression came out ahead.</p>
+
+<h1>7. Error analysis</h1>
+<p>Looking at where the model succeeds and fails explains its modest scores:</p>
+<ul>
+<li><b>Far-away orders are caught; nearby ones are not.</b> Recall rises from 0.7% under 100 km to 26% above 2,000 km. Almost all catches are orders to Rio de Janeiro (recall 25%) and the North and Northeast (22%). For São Paulo, 42% of test orders, the model catches 0.3% of late ones.</li>
+<li><b>It cannot see waves of late deliveries.</b> In November 2017 and February–March 2018 the late rate jumped to 12–20%, while the mean score stayed at 7–8% (Figure 4). The inputs describe the order, not how busy the carriers are that week.</li>
+<li><b>Missed late orders look ordinary.</b> 87% of late orders are missed, and their medians (515 km, R$90, 821 g) are close to on-time orders (418 km, R$85, 750 g). The surest miss was a 39 km trip inside São Paulo with 12 days promised, scored 0.002. The surest false alarms were furniture sent far to Rio, Bahia or Espírito Santo, scored above 0.8, which arrived on time.</li>
+<li><b>What the weights say.</b> The customer's state and a short promise raise the risk most; distance, the seller's shipping time and the seller's past late rate also raise it. Payment details hardly matter.</li>
+</ul>
+
+<figure class="w75">
+<img src="../figures/26_errors_by_month.png" alt="Late rate and mean score by month">
+<p class="caption"><b>Figure 4.</b> Test set by month: the real late rate jumps in waves, the model's mean score barely moves.</p>
+</figure>
+
+<h1>8. Robustness (experiment 5)</h1>
+<p>We tested the final model and the tuned random forest on modified copies of the test set, and on later time periods (Table 8).</p>
+<ul>
+<li><b>Missing values.</b> Losing all promised days drops PR-AUC from 0.165 to 0.117, and losing the customer state to 0.132. A missing state is also dangerous for decisions: it lands in the "infrequent" group of remote states, and 19% of orders get flagged. So the app makes both inputs required.</li>
+<li><b>Noise.</b> Small measurement errors leave logistic regression unchanged but already cost the forest 0.010. At larger noise both fall to similar levels.</li>
+<li><b>Later orders.</b> We retrained on all orders before each quarter and scored the next three months. Logistic regression ranked better than the forest in <b>5 of 5 quarters</b> (Figure 5). In the last quarter the forest was no better than random (ROC-AUC 0.498). This confirms our model choice.</li>
+<li><b>Fixed thresholds do not travel.</b> After the early-2018 wave the retrained model expected 11.5% late orders when only 4.8% came, and the 0.2 threshold cost 38% <i>more</i> than doing nothing. Ranking held up much better than the threshold.</li>
+<li><b>Unseen regions.</b> Trained only on the South and Southeast, the model caught 4.4% of late orders in the other regions instead of 22%.</li>
+<li><b>Failure cases.</b> Feeding one order with odd values showed two real crashes: a missing seller id and negative amounts. We fixed both in the preprocessing (no prediction changed). Text in a number field or a missing column still stops the model, so the app checks every input first.</li>
+</ul>
+
+<table>
+<thead><tr><th>Test copy</th><th class="n">Logistic Regression</th><th class="n">Random Forest</th></tr></thead>
+<tbody>
+<tr><td>Unchanged test set</td><td class="n">0.165</td><td class="n">0.193</td></tr>
+<tr><td>All promised days missing / all customer states missing</td><td class="n">0.117 / 0.132</td><td class="n">higher in every case</td></tr>
+<tr><td>10% of every input missing</td><td class="n">0.139</td><td class="n">0.175</td></tr>
+<tr><td>Numeric noise 0.1 / 1.0 standard deviation</td><td class="n">0.165 / 0.120</td><td class="n">0.183 / 0.125</td></tr>
+<tr><td>10% of category values swapped at random</td><td class="n">0.156</td><td class="n">0.182</td></tr>
+<tr><td>Later quarters, Jul 2017 → Aug 2018 (retrained each time)</td><td class="n">0.075–0.278</td><td class="n">0.053–0.259</td></tr>
+</tbody>
+</table>
+<p class="caption"><b>Table 8.</b> PR-AUC under missing values, noise and time shift. The forest leads on copies of the random test set but loses on every later quarter.</p>
+
+<figure class="w70">
+<img src="../figures/30_time_windows.png" alt="PR-AUC and ROC-AUC by quarter">
+<p class="caption"><b>Figure 5.</b> Each quarter scored by models trained on all earlier orders. The dashed line is a random ranking.</p>
+</figure>
+
+<h1>9. The application</h1>
+<p>The Streamlit app (<code>streamlit run app/app.py</code>) has three tabs. <b>Check an order</b> takes one order through a short form; the customer's state, the seller's state and the promised days are required, and the rest default to a typical order. It shows the chance of late delivery next to the average order (7%) and the contact threshold, the decision at the chosen cost ratio, and the inputs that raise or lower the estimate, measured in percentage points against an average order. <b>Check many orders</b> takes a CSV, ranks the orders and marks the riskiest share for contact, which is how Section 6 suggests using the model. <b>About the model</b> lists the test results and the limitations above. The sidebar sets the cost ratio (5×, 7× or 10×), which sets the threshold (20%, 14%, 10%).</p>
+<p>Before scoring, every input is checked: missing required values, text, negative numbers and unknown state codes are refused, and values outside the training range get a warning. The app also notes a new seller or a rarely seen state. Because the logistic regression scores are calibrated for 2016–2018, the app shows them as an estimated chance, with a note that the real late rate changes from month to month.</p>
+
+<figure class="w50">
+<img src="../figures/31_app_check_an_order.png" alt="The app">
+<p class="caption"><b>Figure 6.</b> The app with a risky order: 35% chance of late delivery, mostly because the customer is in Rio de Janeiro and the seller's record is poor.</p>
+</figure>
+
+<h1>10. Limitations</h1>
+<ul>
+<li><b>The model sees the order, not the carriers.</b> Weather, strikes, carrier load and Black Friday rushes are not in the data, and they cause the biggest waves of late deliveries.</li>
+<li><b>Modest scores.</b> PR-AUC 0.165 is 2.4 times random, but most late orders still look like on-time ones. At 5:1 the saving is small and not certain; the model is more useful at higher cost ratios or with a fixed contact budget.</li>
+<li><b>The 5:1 cost is assumed.</b> With real costs the threshold should be recomputed; the model card lists thresholds from 2:1 to 10:1.</li>
+<li><b>Time and place.</b> The data covers Brazil from 2016 to 2018. Probabilities are calibrated for that period only, and regions with few orders get weaker estimates. The model should be retrained regularly and the threshold reviewed when the late rate changes.</li>
+<li><b>Only delivered orders.</b> The 2,971 orders without a delivery (cancelled, still in transit or never recorded) are not learned from.</li>
+</ul>
+
+<h1>11. Reproducibility</h1>
+<p>The code is in <code>src/</code>, with one notebook per step (<code>notebooks/01</code>–<code>09</code>) and 125 automated tests. All randomness uses seed 42 (<code>src/config.py</code>) and library versions are pinned in <code>requirements.txt</code>. Every experiment's fold-by-fold scores are saved in <code>reports/results/</code>, and the final model is saved with a model card in <code>models/</code>. The dataset is linked in the README. Each step was developed on its own Git branch and merged into <code>main</code>, so the history shows how the project grew.</p>
+
+<h1>12. Individual contribution statement</h1>
+<p>We worked on this project as a team of two, and the work was shared equally. Both of us took part in every step: defining the problem and the cost of errors, exploring and cleaning the data, building the preprocessing pipeline and the leakage checks, writing and verifying the from-scratch decision tree, running the five experiments, the final evaluation and error analysis, the robustness tests, the Streamlit app and this report. Each of us can explain, rerun and modify any part of the code.</p>
+<table>
+<thead><tr><th>Student</th><th>ID</th><th>Share of the work</th></tr></thead>
+<tbody>
+<tr><td>Ahmad Dweikat</td><td>12217070</td><td>50%, all steps</td></tr>
+<tr><td>Hazem Mahamdah</td><td>12217328</td><td>50%, all steps</td></tr>
+</tbody>
+</table>
+<p><b>Use of AI tools.</b> As the brief requires, we disclose that we used an AI assistant (Claude, by Anthropic) to help write code, run analyses and draft documentation. We chose the problem and the dataset, made the decisions at each step, and checked the results before moving on. We take responsibility for every result in this report.</p>
+
+<h1>References</h1>
+<ol class="refs">
+<li>Olist. <i>Brazilian E-Commerce Public Dataset by Olist</i>. Kaggle, 2018. https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce</li>
+<li>Pedregosa, F. et al. Scikit-learn: Machine Learning in Python. <i>Journal of Machine Learning Research</i> 12, 2825–2830, 2011.</li>
+<li>Breiman, L., Friedman, J., Olshen, R. and Stone, C. <i>Classification and Regression Trees</i>. Wadsworth, 1984.</li>
+<li>Saito, T. and Rehmsmeier, M. The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. <i>PLOS ONE</i> 10(3), 2015.</li>
+<li>Elkan, C. The foundations of cost-sensitive learning. <i>Proceedings of IJCAI</i>, 973–978, 2001.</li>
+</ol>
+
+</body>
+</html>
