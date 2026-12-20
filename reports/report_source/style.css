@@ -1,0 +1,56 @@
+/* Technical report: A4, one accent colour (navy), greys for everything else. */
+@page { size: A4; margin: 20mm 20mm 18mm 20mm; }
+
+:root {
+  --ink: #1f2328;
+  --muted: #5b6470;
+  --rule: #d0d7de;
+  --accent: #1b4d89;
+  --tint: #eef3f9;
+}
+
+html { font-family: "Carlito", "Calibri", "Liberation Sans", sans-serif; font-size: 10.4pt; color: var(--ink); }
+body { margin: 0; line-height: 1.38; }
+p { margin: 0 0 0.55em; text-align: justify; hyphens: auto; }
+
+h1 { font-size: 15pt; color: var(--accent); margin: 1.1em 0 0.35em; padding-bottom: 0.15em;
+     border-bottom: 1.2pt solid var(--accent); break-after: avoid; }
+h2 { font-size: 12pt; color: var(--accent); margin: 0.9em 0 0.3em; break-after: avoid; }
+h1:first-child { margin-top: 0; }
+
+ul, ol { margin: 0 0 0.55em; padding-left: 1.3em; }
+li { margin-bottom: 0.18em; }
+
+code { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 8.6pt; color: #333; }
+
+table { border-collapse: collapse; width: 100%; margin: 0.35em 0 0.25em; font-size: 9.4pt; break-inside: avoid; }
+th, td { padding: 2.6pt 6pt; text-align: left; vertical-align: top; }
+thead th { border-top: 1.2pt solid var(--accent); border-bottom: 0.8pt solid var(--accent); background: var(--tint);
+           font-weight: bold; }
+tbody td { border-bottom: 0.4pt solid var(--rule); }
+tbody tr:last-child td { border-bottom: 1.2pt solid var(--accent); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+td.n { white-space: nowrap; }
+tr.pick td { font-weight: bold; }
+
+.caption { font-size: 9pt; color: var(--muted); margin: 0.15em 0 0.9em; text-align: left; }
+.caption b { color: var(--ink); }
+
+figure { margin: 0.5em 0 0.2em; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; }
+figure.w90 img { width: 90%; }
+figure.w80 img { width: 80%; }
+figure.w70 img { width: 70%; }
+figure.w60 img { width: 60%; }
+figure.w50 img { width: 50%; }
+figure.w75 img { width: 75%; }
+figure.w85 img { width: 85%; }
+figure .caption { text-align: left; }
+
+.keep { break-inside: avoid; }
+.page-break { break-before: page; }
+
+.abstract { background: var(--tint); border-left: 3pt solid var(--accent); padding: 7pt 10pt; margin: 0 0 0.8em; }
+.abstract p:last-child { margin-bottom: 0; }
+
+.refs li { font-size: 9.4pt; margin-bottom: 0.25em; }
